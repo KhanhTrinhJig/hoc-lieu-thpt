@@ -346,6 +346,17 @@ body:has(.bo-cuc) .nut-ben { display: inline-flex; }
 .ds-ben a:hover { background: var(--phu); color: var(--chu); }
 .ds-ben a[aria-current], .ds-ben a.o-day { background: var(--muc-nen); color: var(--chu); font-weight: 700; }
 .ds-ben .xong { flex: none; width: .5rem; height: .85rem; margin: -.2rem .2rem 0 auto; border: solid var(--dung); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+/* Bản sao bộ chọn chặng, trượt xuống từ dưới thanh đầu trang khi bản gốc cuộn khuất */
+.chang-noi { position: fixed; z-index: 3; top: var(--cao-dau); padding: 0 .9rem; margin-left: -.9rem; box-sizing: content-box; background: var(--giay); border: 1px solid var(--ke); border-top: 0; border-radius: 0 0 .75rem .75rem; box-shadow: var(--bong-noi); transform: translateY(-110%); visibility: hidden; }
+.chang-noi.hien { transform: none; visibility: visible; }
+.chang-noi .lo-trinh { margin: 0; }
+.chang-noi .lo-trinh a { align-items: center; padding: .3rem .2rem; border-top: 0; border-bottom: 3px solid var(--ke); }
+.chang-noi .lo-trinh a.xong { border-color: var(--dung); }
+.chang-noi .lo-trinh a[aria-current] { border-color: var(--muc); }
+.chang-noi .tab { border-bottom: 0; }
+.dang-thi .chang-noi { display: none; }
+html:has(body.co-chang) { scroll-padding-top: calc(var(--cao-dau) + 4rem); }
+
 /* Bốn chặng của bài: vạch trên đầu tô dần theo chỗ đã xong */
 .lo-trinh { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .4rem; margin: 1.1rem 0 1.8rem; }
 .lo-trinh a { display: flex; padding: .55rem .35rem .35rem 0; min-height: 2.75rem; border-top: 4px solid var(--ke); color: var(--nhat); text-decoration: none; line-height: 1.3; font-size: 1rem; }
@@ -606,6 +617,7 @@ body.dang-thi .loi-ve { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .chang-noi { transition: transform .22s cubic-bezier(.2, .8, .3, 1), visibility .22s; }
   .bong, .pa button { transition: background-color .12s, border-color .12s, color .12s; }
   .o-lop, .o-mon, .hoc-tiep a, .ke-tiep a, .dong, .chuong { transition: transform .18s cubic-bezier(.2, .9, .3, 1.3), box-shadow .18s, background-color .18s, border-color .18s; }
   .o-mon:focus-visible { transform: translateY(-.5rem) scale(1.02); }
@@ -632,6 +644,7 @@ body.dang-thi .loi-ve { display: none; }
     <label class="chon-nen"><span class="an">Nền đọc</span><select id="chon-nen"><option value="sang">Sáng</option><option value="am">Ấm</option><option value="toi">Tối</option></select></label>
   </div>
 </header>
+<div class="chang-noi" id="chang-noi" hidden></div>
 <a class="loi-ve" id="loi-ve" hidden></a>
 <main id="noi-dung" tabindex="-1"></main>
 <nav class="thanh-day" id="thanh-day" aria-label="Chuyển chặng" hidden></nav>
@@ -11108,6 +11121,34 @@ function veDoc(t) {
 }
 let quanSat, xemHet;
 
+/* ---------- Bộ chọn chặng trượt xuống từ thanh đầu trang ----------
+   Bản sao của bộ chọn ở đầu bài, chỉ hiện khi bản gốc đã cuộn khuất. */
+let xemChang;
+const changGoc = () => (T?.[maDang()] ? $(".giua > .lo-trinh, .giua > .tab, .hep > .tab") : null);
+function datChangNoi() {
+  const noi = $("#chang-noi"), goc = changGoc();
+  xemChang?.disconnect();
+  noi.hidden = !goc;
+  document.body.classList.toggle("co-chang", !!goc);
+  if (!goc) { noi.classList.remove("hien"); noi.innerHTML = ""; return; }
+  const cu = noi.contains(document.activeElement) ? $$("a", noi).indexOf(document.activeElement) : -1;
+  noi.innerHTML = goc.outerHTML;
+  if (cu >= 0) $$("a", noi)[cu]?.focus({ preventScroll: true });
+  canChangNoi();
+  xemChang = new IntersectionObserver(([e]) => {
+    canChangNoi();
+    noi.classList.toggle("hien", !e.isIntersecting && e.boundingClientRect.top < innerHeight / 2);
+  }, { rootMargin: `-${$(".dau").offsetHeight}px 0px 0px 0px` });
+  xemChang.observe(goc);
+}
+/** Giữ bản sao thẳng cột với bài. */
+function canChangNoi() {
+  const goc = changGoc(); if (!goc) return;
+  const o = goc.getBoundingClientRect(), noi = $("#chang-noi");
+  noi.style.left = `${o.left}px`; noi.style.width = `${o.width}px`;
+}
+addEventListener("resize", canChangNoi);
+
 /* ---------- Đoán trước, ví dụ từng bước, thẻ nhớ ---------- */
 function ruotDuDoan(t) {
   const q = t.bs.dd, chon = S.dd[t.ma] ?? null;
@@ -11505,7 +11546,8 @@ function ve(doiTrang) {
     else veDoc(t);
     const c = t && chuongCua(t);
     veDuongDan(t ? lopDang() : lopChon, mon, t ? (c?.lop ? [mucLuc(`chuong-${c.so}`), `Chương ${c.so}`] : t.loai === "ky" ? [mucLuc("de-thi"), "Đề thi"] : [mucLuc("bai-dem"), TEN_DEM]) : khung === "on" ? ["#/on-cau-sai", "Ôn câu sai"] : null, !!t);
-    demOn();
+    if (doiTrang) $("#chang-noi").classList.remove("hien");
+    demOn(); datChangNoi();
     document.title = t ? `${t.ten} | ${D.mon}${t.lop ? " " + t.lop : ""}` : mon ? `${phan3 && PHAN[phan3] ? PHAN[phan3] + " " : ""}${D.mon} ${lopChon}` : khung === "on" ? "Ôn câu sai | Học liệu THPT" : lopChon ? `Lớp ${lopChon} | Học liệu THPT` : "Học liệu THPT";
     if (doiTrang) { trang.focus({ preventScroll: true }); if (!phan3.startsWith("chuong-")) scrollTo({ top: 0, behavior: "instant" }); }
   }
@@ -11592,7 +11634,7 @@ const LAM = {
   "thi-nop": () => { const n = conLai(T[maDang()]); hoi(n ? `Còn ${n} câu chưa làm xong. Nộp luôn?` : "Nộp bài và xem kết quả?", "Nộp bài", "Làm tiếp", () => { nopBai(T[maDang()], Date.now()); veLai(); }); },
   "thi-lai": () => hoi("Làm lại đề từ đầu? Điểm lần này vẫn được giữ trong danh sách.", "Làm lại đề", "Ở lại", () => { thiCua(maDang()).bd = 0; luu(); veLai(); }),
 };
-const veLaiChang = (t, k) => { $(".lo-trinh").outerHTML = tabBai(t, k); };
+const veLaiChang = (t, k) => { $(".giua > .lo-trinh").outerHTML = tabBai(t, k); datChangNoi(); };
 function xongBuoc(t, n, dung) {
   const s = (S.ab[t.ma] ??= { kq: [] });
   s.kq[n] = dung; saiVD = null;
@@ -11631,6 +11673,9 @@ $("#tim-chu").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#ti
 $("#tim").addEventListener("click", (e) => { if (e.target === e.currentTarget || e.target.closest("a")) $("#tim").close(); });
 $("#ngan").addEventListener("click", (e) => { if (e.target === e.currentTarget || e.target.closest("a")) $("#ngan").close(); });
 
+// Bấm vào chặng đang đứng thì về đầu bài.
+$("#chang-noi").addEventListener("click", (e) => { if (e.target.closest("a[aria-current]")) { scrollTo({ top: 0 }); trang.focus({ preventScroll: true }); } });
+
 /* ---------- Nền đọc ---------- */
 const heTT = matchMedia("(prefers-color-scheme: dark)");
 function datNen() {
@@ -11645,6 +11690,7 @@ function datBen() {
   const b = $("#nut-ben"), chu = S.anBen ? "Hiện mục lục" : "Ẩn mục lục";
   document.documentElement.classList.toggle("an-ben", !!S.anBen);
   b.title = chu; b.setAttribute("aria-label", chu);
+  canChangNoi();
 }
 datBen();
 datNen();
