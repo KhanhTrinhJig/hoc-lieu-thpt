@@ -330,6 +330,11 @@ input[type="search"], .nhap input { font: inherit; min-height: 2.75rem; padding:
 /* Đọc bài: cột mục lục bên trái trên màn rộng, một cột và thanh dưới đáy trên màn hẹp */
 .bo-cuc { display: grid; grid-template-columns: 16rem minmax(0, 46rem); justify-content: center; gap: 3.5rem; padding: 2.2rem 1.5rem 4rem; }
 .ben { position: sticky; top: calc(var(--cao-dau) + 1.5rem); align-self: start; max-height: calc(100vh - var(--cao-dau) - 3rem); overflow-y: auto; overscroll-behavior: contain; font-size: 1rem; line-height: 1.4; }
+.an-ben .bo-cuc { grid-template-columns: minmax(0, 46rem); }
+.an-ben .ben { display: none; }
+.nut-ben { display: none; }
+body:has(.bo-cuc) .nut-ben { display: inline-flex; }
+.an-ben .nut-ben .mui { transform: scaleX(-1); transform-origin: 14.75px 12px; }
 .ten-ben { font-weight: 700; margin-bottom: .4rem; padding-left: .7rem; }
 .ten-ben a { color: var(--chu); text-decoration: none; }
 .ten-ben a:hover { color: var(--muc); }
@@ -510,7 +515,7 @@ body.dang-thi .loi-ve { display: none; }
 
 @media (max-width: 68rem) {
   .bo-cuc { grid-template-columns: minmax(0, 46rem); }
-  .ben { display: none; }
+  .ben, body:has(.bo-cuc) .nut-ben { display: none; }
   body.co-day { padding-bottom: calc(var(--cao-day) + env(safe-area-inset-bottom)); }
   html:has(body.co-day) { scroll-padding-bottom: calc(var(--cao-day) + 1rem); }
   .thanh-day { position: fixed; inset: auto 0 0; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: var(--cao-day); padding: .5rem max(1rem, 50vw - 23rem) calc(.5rem + env(safe-area-inset-bottom)); background: var(--giay); border-top: 1px solid var(--ke); font-size: 1rem; line-height: 1.25; }
@@ -619,6 +624,7 @@ body.dang-thi .loi-ve { display: none; }
 <button class="bo-qua" data-lam="bo-qua">Đến nội dung</button>
 <header class="dau">
   <a class="ten" href="#/"><svg viewBox="0 0 30 26" aria-hidden="true"><path class="v1" d="M0 0h9v26H0z"/><path class="v2" d="M10.5 0h9v26h-9z"/><path class="v3" d="M21 0h9v26h-9z"/></svg>Học liệu THPT</a>
+  <button class="nut-dau nut-ben" id="nut-ben" data-lam="ben"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM9.5 5v14"/><path class="mui" d="m16 9.5-2.5 2.5 2.5 2.5"/></svg></button>
   <nav class="duong-dan" aria-label="Bạn đang ở"></nav>
   <div class="dau-nut">
     <button class="nut-dau" data-lam="tim" aria-label="Tìm bài"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="chu-nut">Tìm bài</span></button>
@@ -10849,7 +10855,7 @@ const trang = $("#noi-dung");
 /* ---------- Lưu tiến độ trên máy ---------- */
 const KHOA = "vo-vat-li.v1"; // tên cũ từ hồi app chỉ có môn Lí; đổi tên là mất tiến độ của người đang học
 let luuDuoc = true;
-const moi = () => ({ doc: {}, bt: {}, cd: {}, thi: {}, nen: "", mon: "ly", gan: {}, lop: 0, on: {}, quet: {}, tt: 0, dd: {}, ab: {}, the: {} });
+const moi = () => ({ doc: {}, bt: {}, cd: {}, thi: {}, nen: "", anBen: 0, mon: "ly", gan: {}, lop: 0, on: {}, quet: {}, tt: 0, dd: {}, ab: {}, the: {} });
 /* dd: phương án đã đoán ở đầu bài. ab: ví dụ từng bước, { kq: [1 tự làm được, 0 xem cách làm], xong }. the: thẻ nhớ, { kq: [1 nhớ, 0 chưa], xong }. */
 let S = moi();
 try { S = Object.assign(moi(), JSON.parse(localStorage.getItem(KHOA) || "{}")); } catch { luuDuoc = false; }
@@ -11515,6 +11521,7 @@ const LAM = {
   "bo-qua": () => trang.focus(),
   "mo-ngan": () => { $("#ngan-ruot").innerHTML = $(".ben").innerHTML; $("#ngan").showModal(); $("#ngan").scrollTop = 0; },
   "dong-ngan": () => $("#ngan").close(),
+  ben: () => { S.anBen = S.anBen ? 0 : 1; luu(); datBen(); },
   dd: (b) => { S.dd[maDang()] = +b.dataset.j; luu(); $("#du-doan").innerHTML = ruotDuDoan(T[maDang()]); $("#du-doan .giai").focus({ preventScroll: true }); },
   "dd-lai": () => { delete S.dd[maDang()]; luu(); $("#du-doan").innerHTML = ruotDuDoan(T[maDang()]); $("#du-doan .pa button").focus({ preventScroll: true }); },
   "vd-cham": (b) => {
@@ -11547,7 +11554,7 @@ const LAM = {
   "on-tiep": () => { luot.i++; luot.tl = {}; luot.kq = null; veLai(); },
   "on-het": () => { luot = null; veLai(); },
   nhay: (b, e) => { e.preventDefault(); $("#ngan").open && $("#ngan").close(); const d = $(b.getAttribute("href")); d.scrollIntoView(); $("button, input", d)?.focus({ preventScroll: true }); },
-  "xoa-het": () => hoi("Xóa hết tiến độ của cả ba môn, gồm đáp án đã làm và điểm các đề trên máy này? Không lấy lại được.", "Xóa tiến độ", "Giữ lại", () => { S = Object.assign(moi(), { nen: S.nen, mon: S.mon }); luu(); veLai(); }),
+  "xoa-het": () => hoi("Xóa hết tiến độ của cả ba môn, gồm đáp án đã làm và điểm các đề trên máy này? Không lấy lại được.", "Xóa tiến độ", "Giữ lại", () => { S = Object.assign(moi(), { nen: S.nen, anBen: S.anBen, mon: S.mon }); luu(); veLai(); }),
   mc: (b) => {
     const i = +b.dataset.i, j = +b.dataset.j;
     if (dangOn()) { luot.tl.c = j; return chamOn(+(j === cauOn().dung)); }
@@ -11632,6 +11639,14 @@ function datNen() {
 }
 $("#chon-nen").addEventListener("change", (e) => { S.nen = e.target.value; luu(); datNen(); });
 heTT.addEventListener("change", datNen);
+
+/* ---------- Ẩn, hiện mục lục bên trái (màn hình rộng) ---------- */
+function datBen() {
+  const b = $("#nut-ben"), chu = S.anBen ? "Hiện mục lục" : "Ẩn mục lục";
+  document.documentElement.classList.toggle("an-ben", !!S.anBen);
+  b.title = chu; b.setAttribute("aria-label", chu);
+}
+datBen();
 datNen();
 ve(false);
 </script>
