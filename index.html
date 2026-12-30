@@ -85,8 +85,6 @@ main:focus, .giai:focus, .than:focus { outline: none; }
 .dau-nut { display: flex; align-items: center; gap: .5rem; margin-left: auto; font-size: 1rem; }
 .nut-dau { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .75rem; font: inherit; color: var(--chu); background: transparent; border: 1px solid var(--ke); border-radius: .5rem; cursor: pointer; text-decoration: none; white-space: nowrap; }
 .nut-dau:hover, .chon-nen select:hover { border-color: var(--vien); background: var(--phu); }
-#so-on { min-width: 1.5rem; padding: 0 .4rem; border-radius: 1rem; background: var(--do); color: var(--giay); text-align: center; line-height: 1.5; }
-#so-on:empty { display: none; }
 select { font: inherit; min-height: 2.75rem; padding: 0 .6rem; color: var(--chu); background: var(--giay); border: 1px solid var(--ke); border-radius: .5rem; cursor: pointer; }
 .chon-nen { position: relative; }
 .chon-nen select { appearance: none; padding: 0 1.9rem 0 .75rem; background: transparent; }
@@ -766,6 +764,16 @@ body.dang-thi .loi-ve { display: none; }
 }
 /* Mục không có số (Câu hỏi mở đầu, Cách dùng trạm này) thẳng hàng chữ với các mục có số */
 .le-dan a > span:only-child { padding-left: 2.3rem; }
+
+/* Ô chọn môn trên thanh đầu trang; trong ngăn mục lục (màn hẹp) là ba nút */
+#chon-mon[data-mon] { color: var(--muc); font-weight: 700; }
+#chon-mon option { font-weight: 400; }
+#chon-mon:disabled { opacity: .55; }
+.doi-mon { display: flex; gap: .15rem; margin-bottom: .6rem; padding: .2rem; border: 1px solid var(--ke); border-radius: .6rem; background: var(--phu); }
+.doi-mon a { flex: 1; display: grid; place-items: center; min-height: 2.6rem; border-radius: .42rem; color: var(--nhat); text-decoration: none; }
+.doi-mon a[aria-current] { background: color-mix(in srgb, var(--muc) 18%, var(--giay)); color: var(--muc); font-weight: 700; }
+@media (max-width: 56rem) { .dau > .nut-di { margin-inline: 0; } }
+@media (max-width: 24rem) { .dau > .nut-di [data-lam="toi"] { display: none; } }
 </style>
 </head>
 <body>
@@ -781,7 +789,7 @@ body.dang-thi .loi-ve { display: none; }
   <nav class="duong-dan" aria-label="Bạn đang ở"></nav>
   <div class="dau-nut">
     <button class="nut-dau" data-lam="tim" aria-label="Tìm bài"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="chu-nut">Tìm bài</span></button>
-    <a class="nut-dau" id="nut-on" href="#/on-cau-sai"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9.3 9.3l5.4 5.4M14.7 9.3l-5.4 5.4"/></svg><span class="chu-nut">Ôn câu sai</span><b id="so-on"></b></a>
+    <label class="chon-nen chon-mon-hoc"><span class="an">Chuyển môn</span><select id="chon-mon"></select></label>
     <label class="chon-nen"><span class="an">Nền đọc</span><select id="chon-nen"><option value="sang">Sáng</option><option value="am">Ấm</option><option value="toi">Tối</option></select></label>
   </div>
 </header>
@@ -11195,7 +11203,22 @@ function veMoPhong() {
 }
 
 /** Đường đi từ Menu tới chỗ đang đứng, bấm vào chặng nào thì quay về chặng đó. Màn hẹp chỉ hiện một lối về chỗ liền trước. */
+/** Địa chỉ của môn khác ở cùng lớp, giữ nguyên phần đang xem (bài học, đề thi, mô phỏng, bài đệm). Đang học một bài thì về mục lục của môn kia. */
+function sangMon(m, lop) {
+  const [ma, , phan = ""] = location.hash.replace(/^#\/?/, "").split("/"), t = T[ma];
+  const duoi = t ? (t.loai === "ky" ? "de-thi" : t.lop ? "" : "bai-dem") : PHAN[phan] ? phan : "";
+  return mucLuc(duoi, lop, m);
+}
+/** Ô chọn môn trên thanh đầu trang. Trang chưa thuộc môn nào thì hiện chữ Môn; đang làm đề thì khóa lại. */
+function datChonMon(lop, mon) {
+  const o = $("#chon-mon");
+  o.innerHTML = (mon ? "" : '<option value="" selected disabled hidden>Môn</option>') + MON_HOC.map((m) => `<option value="${m}"${m === mon ? " selected" : ""}>${ML[m].nhan}</option>`).join("");
+  o.dataset.lop = lop || S.lop || 10;
+  o.toggleAttribute("data-mon", !!mon); if (mon) o.dataset.mon = mon;
+  o.disabled = document.body.classList.contains("dang-thi");
+}
 function veDuongDan(lop, mon, cuoi, trongBai) {
+  datChonMon(lop, mon);
   const ds = [["#/", "Menu"]];
   if (lop) ds.push([`#/lop-${lop}`, `Lớp ${lop}`]);
   if (mon) ds.push([mucLuc("", lop, mon), ML[mon].nhan]);
@@ -11675,13 +11698,9 @@ function chamOn(dung) {
   luot.kq = dung; luot.dung += dung;
   if (!dung) henOn(k);
   else if (!luot.som) { if (lan < HEN.length) S.on[k] = [lan, homNay() + HEN[lan]]; else delete S.on[k]; }
-  luu(); demOn(); veOn(); $(".luot-on .giai")?.focus({ preventScroll: true });
+  luu(); veOn(); $(".luot-on .giai")?.focus({ preventScroll: true });
 }
 const cauOn = () => { const [ma, p, i] = luot.ds[luot.i].split("/"); return T[ma].bt[p][+i]; };
-function demOn() {
-  const n = denHan().length;
-  $("#so-on").innerHTML = n ? `${n}<span class="an"> câu đến hạn</span>` : "";
-}
 
 /* ---------- Tìm bài ---------- */
 /** Bỏ dấu để gõ "tu truong" vẫn ra "Từ trường". */
@@ -11771,7 +11790,7 @@ function ve(doiTrang) {
     const c = t && chuongCua(t);
     veDuongDan(t ? lopDang() : lopChon, mon, t ? (c?.lop ? [mucLuc(`chuong-${c.so}`), `Chương ${c.so}`] : t.loai === "ky" ? [mucLuc("de-thi"), "Đề thi"] : [mucLuc("bai-dem"), TEN_DEM]) : khung === "on" ? ["#/on-cau-sai", "Ôn câu sai"] : null, !!t);
     if (doiTrang) $("#chang-noi").classList.remove("hien");
-    demOn(); datChangNoi();
+    datChangNoi();
     document.title = t ? `${t.ten} | ${D.mon}${t.lop ? " " + t.lop : ""}` : mon ? `${phan3 && PHAN[phan3] ? PHAN[phan3] + " " : ""}${D.mon} ${lopChon}` : khung === "on" ? "Ôn câu sai | Học liệu THPT" : lopChon ? `Lớp ${lopChon} | Học liệu THPT` : "Học liệu THPT";
     if (doiTrang) { trang.focus({ preventScroll: true }); if (!phan3.startsWith("chuong-")) scrollTo({ top: 0, behavior: "instant" }); }
   }
@@ -11785,7 +11804,7 @@ const maDang = () => dangXem.split("/")[0];
 const dangThi = () => dangXem.endsWith("/de");
 const LAM = {
   "bo-qua": () => trang.focus(),
-  "mo-ngan": () => { $("#ngan-ruot").innerHTML = $(".ben").innerHTML; $("#ngan").showModal(); $("#ngan").scrollTop = 0; },
+  "mo-ngan": () => { $("#ngan-ruot").innerHTML = `<div class="doi-mon" role="group" aria-label="Chuyển môn">${MON_HOC.map((m) => `<a href="${sangMon(m, lopDang())}" data-mon="${m}"${m === MON ? ' aria-current="true"' : ""}>${ML[m].nhan}</a>`).join("")}</div>` + $(".ben").innerHTML; $("#ngan").showModal(); $("#ngan").scrollTop = 0; },
   "dong-ngan": () => $("#ngan").close(),
   lui: () => history.back(),
   toi: () => history.forward(),
@@ -11911,6 +11930,7 @@ function datNen() {
 }
 $("#chon-nen").addEventListener("change", (e) => { S.nen = e.target.value; luu(); datNen(); });
 heTT.addEventListener("change", datNen);
+$("#chon-mon").addEventListener("change", (e) => (location.hash = sangMon(e.target.value, e.target.dataset.lop)));
 
 /* ---------- Ẩn, hiện mục lục bên trái (màn hình rộng) ---------- */
 function datBen() {
