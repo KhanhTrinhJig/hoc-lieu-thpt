@@ -648,9 +648,10 @@ body.dang-thi .loi-ve { display: none; }
 .khung-noi .pa button.la-dung { background: var(--dung-nen); } .khung-noi .pa button.la-sai { background: var(--do-nen); }
 .khung-noi .muc { margin-bottom: 3.4rem; }
 .khung-noi .muc h2 { font-size: 1.7rem; line-height: 1.22; letter-spacing: -.012em; margin-bottom: 1rem; }
-.khung-noi .muc h2 .so { color: var(--nhat); font-weight: 400; margin-right: .5ch; }
+.khung-noi .muc h2:has(> .so) { position: relative; padding-left: 1.85em; }
+.khung-noi .muc h2 > .so { position: absolute; left: 0; top: 0; width: 1.49em; height: 1.49em; font-size: .86em; display: grid; place-items: center; border-radius: .35em; background: var(--muc-nen); color: var(--muc); line-height: 1; }
 .khung-noi .muc h3 { font-size: 1.25rem; margin-top: 2.2rem; }
-.khung-noi .muc.loi-hay-gap h2 .so { color: inherit; }
+.khung-noi .muc.loi-hay-gap h2 > .so { color: inherit; background: color-mix(in srgb, currentColor 14%, transparent); }
 .khung-noi blockquote { font-size: 1.14rem; }
 .khung-noi .muc.tom-tat { margin-bottom: 2rem; }
 .khung-noi .muc.tom-tat .hang-nut { margin: 1.4rem 0 0; }
