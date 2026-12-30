@@ -759,10 +759,6 @@ body.dang-thi .loi-ve { display: none; }
 /* Mục không có số (Câu hỏi mở đầu, Cách dùng trạm này) thẳng hàng chữ với các mục có số */
 .le-dan a > span:only-child { padding-left: 2.3rem; }
 
-/* Ngăn mục lục (màn hẹp): hàng ba nút chuyển môn */
-.doi-mon { display: flex; gap: .15rem; margin-bottom: .6rem; padding: .2rem; border: 1px solid var(--ke); border-radius: .6rem; background: var(--phu); }
-.doi-mon a { flex: 1; display: grid; place-items: center; min-height: 2.6rem; border-radius: .42rem; color: var(--nhat); text-decoration: none; }
-.doi-mon a[aria-current] { background: color-mix(in srgb, var(--muc) 18%, var(--giay)); color: var(--muc); font-weight: 700; }
 @media (max-width: 56rem) { .dau > .nut-di { margin-inline: 0; } }
 @media (max-width: 24rem) { .dau > .nut-di [data-lam="toi"] { display: none; } }
 
@@ -782,29 +778,42 @@ body.dang-thi .loi-ve { display: none; }
 .bang-chon > :focus-visible { outline-offset: -3px; }
 .bang-chon b { display: block; font-weight: 700; }
 .bang-chon small { display: block; font-size: .9rem; color: var(--nhat); }
-.bang-chon [data-mon] b { color: var(--muc); }
-.bang-chon .o-hinh, .xem-nen { display: grid; place-items: center; width: 3rem; height: 2.75rem; padding: .3rem; border-radius: .45rem; }
-.bang-chon .hinh-mon { height: 100%; stroke-width: 6; }
-.bang-chon .o-hinh { background: color-mix(in srgb, var(--muc) 16%, var(--giay-noi)); }
+.xem-nen { display: grid; place-items: center; width: 3rem; height: 2.75rem; padding: .3rem; border-radius: .45rem; }
 .xem-nen { background: linear-gradient(135deg, var(--giay) 50%, var(--phu) 50%); color: var(--chu); border: 1px solid var(--vien); font-size: 1.15rem; font-weight: 700; }
 .dau-chon { width: 1.05rem; fill: none; stroke: var(--muc, var(--chu)); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
 .chon.mo [aria-checked="true"] .dau-chon { visibility: visible; }
+/* Lưới chọn môn và lớp: cột là môn, hàng là lớp */
+.luoi-mon { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+.bang-chon.luoi-mon { width: 21rem; padding: .6rem; }
+.doi-mon { display: grid; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--ke); }
+.luoi-mon > .cot-mon { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.2rem; padding: 0; color: var(--n); font-weight: 700; cursor: default; }
+.luoi-mon > .cot-mon:hover { background: none; }
+.luoi-mon .hinh-mon { width: 1.6rem; height: 1.5rem; stroke-width: 7; }
+.luoi-mon > a { --m: color-mix(in srgb, var(--n) 10%, var(--giay-noi)); display: grid; grid-template-columns: none; gap: 0; align-content: center; justify-items: center; min-height: 3.3rem; padding: .3rem; border: 1px solid transparent; border-radius: .55rem; background: var(--m); color: var(--n); line-height: 1.3; text-align: center; text-decoration: none; }
+.luoi-mon > a small { font-size: .85rem; color: var(--nhat); }
+.luoi-mon > a:hover, .luoi-mon > a:focus-visible { background: color-mix(in srgb, var(--n) 20%, var(--giay-noi)); border-color: var(--n); }
+.luoi-mon > a:is([aria-checked="true"], [aria-current]) { background: var(--n); color: var(--tren-muc); }
+.luoi-mon > a:is([aria-checked="true"], [aria-current]) small { color: inherit; }
+.luoi-mon > :is([data-mon="toan"], [data-cot="toan"]) { --n: var(--n-toan); }
+.luoi-mon > :is([data-mon="ly"], [data-cot="ly"]) { --n: var(--n-ly); }
+.luoi-mon > :is([data-mon="hoa"], [data-cot="hoa"]) { --n: var(--n-hoa); }
 @media (prefers-reduced-motion: no-preference) {
   .mui-xuong { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
   .bang-chon { transform: translateY(-.6rem); transition: clip-path .16s ease-in, transform .16s ease-in, visibility 0s .16s; }
   .chon.mo .bang-chon { transform: none; transition: clip-path .32s cubic-bezier(.2, .8, .2, 1), transform .32s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
   .bang-chon > * { opacity: 0; transform: translateY(-.5rem); transition: opacity .12s, transform .12s, background-color .15s; }
   .chon.mo .bang-chon > * { opacity: 1; transform: none; transition: opacity .25s calc(var(--thu, 0) * 45ms + 40ms), transform .3s calc(var(--thu, 0) * 45ms + 40ms) cubic-bezier(.2, .8, .2, 1), background-color .15s; }
-  .bang-chon > :nth-child(2) { --thu: 1; }
-  .bang-chon > :nth-child(3) { --thu: 2; }
+  #o-nen-bang > :nth-child(2) { --thu: 1; }
+  #o-nen-bang > :nth-child(3) { --thu: 2; }
 }
 @media (max-width: 40rem) {
   .chon { position: static; }
   .dau-nut { position: relative; }
   .bang-chon { width: min(19rem, calc(100vw - 1.6rem)); }
+  .bang-chon.luoi-mon { width: min(21rem, calc(100vw - 2.6rem)); }
   .nut-chon { gap: .35rem; }
 }
-@media (max-width: 30rem) { .nut-chon { gap: .25rem; padding: 0 .45rem; } .chu-chon { min-width: 2.1rem; } }
+@media (max-width: 30rem) { .lop-chon { display: none; } .nut-chon { gap: .25rem; padding: 0 .45rem; } .chu-chon { min-width: 2.1rem; } }
 </style>
 </head>
 <body>
@@ -822,7 +831,7 @@ body.dang-thi .loi-ve { display: none; }
     <button class="nut-dau" data-lam="tim" aria-label="Tìm bài"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="chu-nut">Tìm bài</span></button>
     <div class="chon" id="o-mon">
       <button class="nut-dau nut-chon" data-lam="mo-bang" aria-haspopup="menu" aria-expanded="false" aria-controls="o-mon-bang"><span class="an">Chuyển môn: </span><span class="chu-chon">Môn</span><svg class="mui-xuong" viewBox="0 0 12 8" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5 4.5-4.5"/></svg></button>
-      <div class="bang-chon" id="o-mon-bang" role="menu" aria-label="Chuyển môn"></div>
+      <div class="bang-chon luoi-mon" id="o-mon-bang" role="menu" aria-label="Chuyển môn và lớp"></div>
     </div>
     <div class="chon" id="o-nen">
       <button class="nut-dau nut-chon" data-lam="mo-bang" aria-haspopup="menu" aria-expanded="false" aria-controls="o-nen-bang"><span class="an">Màu nền: </span><span class="chu-chon">Sáng</span><svg class="mui-xuong" viewBox="0 0 12 8" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5 4.5-4.5"/></svg></button>
@@ -11249,16 +11258,19 @@ function sangMon(m, lop) {
 const DAU_CHON = '<svg class="dau-chon" viewBox="0 0 16 12" aria-hidden="true"><path d="m1.5 6.5 4 4 9-9"/></svg>';
 /** Một dòng của bảng chọn: hình, tên, chú thích nhỏ, dấu chọn. */
 const dongChon = (the, thuoc, chon, hinh_, ten, phu) => `<${the} role="menuitemradio" tabindex="-1" aria-checked="${chon}" ${thuoc}>${hinh_}<span><b>${ten}</b><small>${phu}</small></span>${DAU_CHON}</${the}>`;
+/** Lưới 9 ô: mỗi cột một môn, mỗi hàng một lớp. Dùng cho bảng chọn đầu trang và ngăn mục lục trên điện thoại. */
+const luoiMon = (lop, mon, vai = "") => MON_HOC.map((m) => `<span class="cot-mon" data-cot="${m}" aria-hidden="true">${hinhMon(m)}${ML[m].nhan}</span>`).join("")
+  + [10, 11, 12].map((l, i) => MON_HOC.map((m) => {
+    const x = tienDo(baiLop(m, l), m), dang = m === mon && l === +lop;
+    return `<a href="${sangMon(m, l)}" data-mon="${m}" data-lop="${l}" style="--thu:${i + 1}" ${vai ? `role="${vai}" tabindex="-1" aria-checked="${dang}"` : dang ? 'aria-current="true"' : ""} aria-label="${ML[m].mon} ${l}, ${x.xong ? `đã xong ${x.xong} trên ${x.tong} bài` : `${x.tong} bài`}"><b>Lớp ${l}</b><small>${x.xong ? `${x.xong}/${x.tong}` : x.tong} bài</small></a>`;
+  }).join("")).join("");
 /** Trang chưa thuộc môn nào thì nút hiện chữ Môn; đang làm đề thì khóa lại. */
 function datChonMon(lop, mon) {
-  const nut = $("#o-mon .nut-chon"), l = lop || S.lop || 10;
-  $(".chu-chon", nut).textContent = mon ? ML[mon].nhan : "Môn";
+  const nut = $("#o-mon .nut-chon");
+  $(".chu-chon", nut).innerHTML = mon ? `${ML[mon].nhan}${lop ? `<span class="lop-chon"> ${lop}</span>` : ""}` : "Môn";
   if (mon) nut.dataset.mon = mon; else delete nut.dataset.mon;
   nut.disabled = document.body.classList.contains("dang-thi");
-  $("#o-mon-bang").innerHTML = MON_HOC.map((m) => {
-    const x = tienDo(baiLop(m, l), m);
-    return dongChon("a", `href="${sangMon(m, l)}" data-mon="${m}"`, m === mon, `<span class="o-hinh">${hinhMon(m)}</span>`, `${ML[m].mon} ${l}`, x.xong ? `Đã xong ${x.xong} trên ${x.tong} bài` : `${x.tong} bài`);
-  }).join("");
+  $("#o-mon-bang").innerHTML = luoiMon(lop, mon, "menuitemradio");
 }
 function dongBang(veNut) {
   const o = $(".chon.mo");
@@ -11274,7 +11286,8 @@ function moBang(nut, vaoDong) {
   if (dangMo) return;
   o.classList.add("mo");
   nut.setAttribute("aria-expanded", "true");
-  if (vaoDong) ($('[aria-checked="true"]', o) ?? $('[role="menuitemradio"]', o)).focus({ preventScroll: true });
+  // Safari không tự đặt tiêu điểm vào nút vừa bấm, phải đặt tay thì phím Esc và mũi tên mới tới được bảng
+  (vaoDong ? $('[aria-checked="true"]', o) ?? $('[role="menuitemradio"]', o) : nut).focus({ preventScroll: true });
 }
 document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".chon.mo")) dongBang(); });
 document.addEventListener("focusout", (e) => { const o = e.target.closest?.(".chon.mo"); if (o && e.relatedTarget && !o.contains(e.relatedTarget)) dongBang(); });
@@ -11283,9 +11296,10 @@ $(".dau-nut").addEventListener("keydown", (e) => {
   const o = e.target.closest(".chon");
   if (!o) return;
   const mo = o.classList.contains("mo"), nut = $(".nut-chon", o), ds = $$('[role="menuitemradio"]', o), i = ds.indexOf(document.activeElement);
+  const cot = ds.length === 9 ? 3 : 1, buoc = { ArrowDown: cot, ArrowUp: -cot, ...(cot > 1 && { ArrowRight: 1, ArrowLeft: -1 }) }[e.key];
   if (e.key === "Escape" && mo) dongBang(true);
   else if (!mo && ["ArrowDown", "ArrowUp"].includes(e.key)) moBang(nut, true);
-  else if (mo && ["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) ds[e.key === "Home" ? 0 : e.key === "End" ? ds.length - 1 : i < 0 ? 0 : (i + (e.key === "ArrowDown" ? 1 : -1) + ds.length) % ds.length].focus({ preventScroll: true });
+  else if (mo && (buoc || e.key === "Home" || e.key === "End")) ds[e.key === "Home" ? 0 : e.key === "End" ? ds.length - 1 : i < 0 ? 0 : (i + buoc + ds.length) % ds.length].focus({ preventScroll: true });
   else if (mo && e.key === " " && i >= 0) ds[i].click();
   else return;
   e.preventDefault();
@@ -11879,7 +11893,7 @@ const maDang = () => dangXem.split("/")[0];
 const dangThi = () => dangXem.endsWith("/de");
 const LAM = {
   "bo-qua": () => trang.focus(),
-  "mo-ngan": () => { $("#ngan-ruot").innerHTML = `<div class="doi-mon" role="group" aria-label="Chuyển môn">${MON_HOC.map((m) => `<a href="${sangMon(m, lopDang())}" data-mon="${m}"${m === MON ? ' aria-current="true"' : ""}>${ML[m].nhan}</a>`).join("")}</div>` + $(".ben").innerHTML; $("#ngan").showModal(); $("#ngan").scrollTop = 0; },
+  "mo-ngan": () => { $("#ngan-ruot").innerHTML = `<div class="doi-mon luoi-mon" role="group" aria-label="Chuyển môn và lớp">${luoiMon(lopDang(), MON)}</div>` + $(".ben").innerHTML; $("#ngan").showModal(); $("#ngan").scrollTop = 0; },
   "dong-ngan": () => $("#ngan").close(),
   "mo-bang": (b, e) => moBang(b, e.detail === 0),   /* mở bằng bàn phím thì vào luôn dòng đang chọn */
   nen: (b) => { S.nen = b.dataset.v; luu(); datNen(); },
