@@ -918,7 +918,7 @@ body.dang-thi .loi-ve { display: none; }
 .mt-bt { flex: 1; min-height: 0; overflow: auto; scrollbar-width: none; cursor: text; line-height: 1.08; padding-top: .04em; }
 :is(.mt-bt, .mt-kq, .mt-cuon)::-webkit-scrollbar { display: none; }
 .mt-kq { flex: none; max-width: 100%; overflow-x: auto; scrollbar-width: none; text-align: right; line-height: 1.08; min-height: 1.1em; }
-.mt-man .mt-kq small { display: block; font-size: 1em; }
+.mt-man .mt-kq small { display: block; font-size: 1em; color: inherit; }
 .mt-cuon { flex: 1; min-height: 0; margin-top: .06em; overflow: auto; scrollbar-width: none; line-height: 1.06; }
 .mt[data-kieu="880"] .mt-cuon { line-height: 1.12; }
 .mt-man .mt-dang { background: var(--muc-lcd); color: var(--lcd); text-shadow: none; }
@@ -11971,7 +11971,7 @@ const MayTinh = (() => {
   const W = (anh, viet_) => dungViet || st?.ng?.[st.kieu] === "v" ? viet_ : anh;
 
   /* ---------- Trạng thái ---------- */
-  const MOI = () => ({ kieu: 580, ng: { 580: "e", 880: "v" }, so: ["N", 2], truoc: null, lui: null, mo: 0, gon: 0, vt: null, goc: "D", tp: 0, bien: {}, ans: null, ham: {}, b: [], c: [0], kq: null, loi: "", menu: null, f: null, ts: 0, tkd: null, i: 0, cuc: 0, lap: "", ls: [], vi: -1 });
+  const MOI = () => ({ kieu: 580, ng: { 580: "e", 880: "v" }, so: ["N", 2], truoc: null, lui: null, mo: 0, gon: 0, vt: null, goc: "D", tp: 0, bien: {}, ans: null, ham: {}, b: [], c: [0], kq: null, loi: "", menu: null, f: null, ts: 0, tkd: null, i: 0, giai: 0, cuc: 0, lap: "", ls: [], vi: -1 });
   const GIU = 200;
   let lay, luu, noi, st, may, man, phim, lichSu, sh = "", cho = "", hen = 0, xemLS = false, insCho = false;
   const moiTruong = () => ({ goc: st.goc, bien: st.bien, ans: st.ans, truoc: st.truoc, ham: st.ham, phuc: !!st.i, tk: () => st.tkd && giaTriTK(st.tkd) });
@@ -12057,7 +12057,7 @@ const MayTinh = (() => {
     if (loai === "he") return { ten: { 10: "DEC", 16: "HEX", 2: "BIN", 8: "OCT" }[k], doc: [W("Value", "Số")], so: 1 };
     if (loai === "pp") { const ms = k[3] ? ["μ", "σ"] : ["σ", "μ"], d = { npd: ["x", ...ms], ncd: ["Lower", "Upper", ...ms], inv: [W("Area", "Diện tích"), ...ms], bpd: ["x", "N", "p"], bcd: ["x", "N", "p"], ppd: ["x", "λ"], pcd: ["x", "λ"] }[k.slice(0, 3)]; return { ten: TEN_PP[k.slice(0, 3)], doc: d, so: d.length }; }
     if (loai === "tile") return { ten: k === "1" ? `A:B=${X}:D` : `A:B=C:${X}`, cot: k === "1" ? ["A", "B", "D"] : ["A", "B", "C"], so: 3 };
-    return { ten: "", doc: f.ds, so: f.ds.length };
+    return { ten: "", doc: f.ds.map((x) => /[a-z]/.test(x) ? `<i>${x}</i>` : x), so: f.ds.length };
   }
   /* Bảng số liệu thống kê: cotTK cho biết các cột, x, y và f (tần số) */
   const cotTK = (f) => f.cc ?? (f.kieu === "1" ? "xf" : "xy"), coSoLieu = (f) => f.gt.some((x, i) => x && !(i % cotTK(f).length));
@@ -12102,12 +12102,13 @@ const MayTinh = (() => {
   function xongBang() {
     const f = st.f;
     datB([]);
+    if (f.loai === "solve" && dangGiai()) { f.san = 1; return; }
     if (f.loai === "calc" || f.loai === "solve") return xongChu(f);
     if (f.loai === "tk" && +st.kieu === 880) { st.menu = { ten: "tkkq" }; return; }
     xemBang();
   }
   function xemBang(them = {}) {
-    const f = Object.assign(st.f, them); f.xong = 1;
+    const f = Object.assign(st.f, them); f.xong = 1; delete f.d;
     if (thuLam(() => ketQuaBang(f))) cat({ f: { loai: f.loai, kieu: f.kieu, gt: chep(f.gt), ...(f.cc ? { cc: f.cc } : {}), ...(f.xem ? { xem: f.xem } : {}), ...(f.hq ? { hq: f.hq } : {}) } });
   }
   /** Màn hình Statistics Calc: tính với các biến thống kê của bảng số liệu vừa nhập. */
@@ -12123,7 +12124,7 @@ const MayTinh = (() => {
       const x = chayNhanh(() => timNghiem(F, (st.bien[f.an] ?? nguyen(0)).v)), ss = chayNhanh(() => F(x));
       return { ...so(x, phanSo(x, 100)), ten: f.an, them: [[W("L−R", "Trái − phải"), so(Math.abs(ss) < 1e-12 ? 0 : ss)]] };
     });
-    if (r) { st.bien[f.an] = { v: r.v, e: r.e }; st.ans = st.bien[f.an]; st.kq = { ...r, d: "t" }; cat({ b: chep(st.b), r: { ...r }, d: "t" }); }
+    if (r) { st.bien[f.an] = { v: r.v, e: r.e }; st.ans = st.bien[f.an]; st.kq = { ...r, d: "t" }; cat({ b: chep(st.b), r: { ...r }, d: "t", ...(dangGiai() ? { s: 1 } : {}) }); }
   }
   const batDauChu = (loai) => {
     if (!st.b.length || st.f || st.i && loai === "solve") return;   // Complex không có SOLVE
@@ -12135,10 +12136,24 @@ const MayTinh = (() => {
     moBangNhap(loai, "", { ds: xep, an: an_, b });
     st.f.gt = xep.map((x) => ({ v: st.bien[x] ?? nguyen(0) }));
   };
+  /* Solver của máy 880, nằm trong Equation: nhập phương trình, chọn ẩn, nhập giá trị đầu, rồi Execute. Chữ khác ẩn lấy từ số nhớ. */
+  const dangGiai = () => !!st.giai && +st.kieu === 880;
+  const kiemPT = (b) => thuLam(() => { const i = b.indexOf("="); dich(i < 0 ? b : b.slice(0, i)); if (i >= 0) dich(b.slice(i + 1)); return 1; });
+  function chonAn() {
+    const ds = cacBien(st.b);
+    if (kiemPT(st.b) == null) return;
+    if (!ds.length) st.loi = "khongthay"; else st.menu = { ten: "gian", i: Math.max(0, ds.indexOf("x")) };
+  }
+  function nhapDau(x) { moBangNhap("solve", "", { ds: [x], an: x, b: st.b }); st.f.gt = [{ v: st.bien[x] ?? nguyen(0) }]; }
+  function buocGiai() {
+    const f = st.f;
+    if (f) { if (f.san && !st.b.length) return xongChu(f); f.san = 0; return nhanO(); }
+    if (st.kq || st.loi) { st.kq = null; st.loi = ""; } else if (st.b.length) chonAn();
+  }
   const so0 = (x) => x?.v ?? nguyen(0);
   /** Kết quả của một bảng: { dong: [[nhãn, chữ], …] } hoặc { bang: { dau, than } }. */
   function ketQuaBang(f) {
-    const g = f.gt.map(so0), V = (x) => viet(x), A = AN_LON(), X = A[0];
+    const g = f.gt.map(so0), dang = f.loai === "bang" || f.loai === "tk" ? "t" : f.d ?? (st?.tp ? "t" : "c"), V = (x) => viet(x, dang), A = AN_LON(), X = A[0];
     if (f.loai === "pt" && f.kieu[0] === "h") {
       const n = +f.kieu[1], r = giaiHe(Array.from({ length: n }, (_, i) => g.slice(i * (n + 1), (i + 1) * (n + 1))));
       return { dong: r === "vo" ? [["", W("No Solution", "Vô nghiệm")]] : r === "vos" ? [["", W("Infinite Solution", "Vô số nghiệm")]] : r.map((x, i) => [A[i], V(x)]), tung: 1 };
@@ -12146,7 +12161,7 @@ const MayTinh = (() => {
     if (f.loai === "pt") {
       const r = nghiemDT(g), n = g.length - 1, ph = nghiemPhuc(g, r), dem = r.length + ph.length, ten = (i) => dem > 1 ? `${X}<sub>${i + 1}</sub>` : X;
       if (n === 2 && r.length === 2 && g[0].v > 0) r.reverse();   // máy thật đưa nghiệm (−b + √Δ)/2a ra trước
-      const dong = [...r.map((x, i) => [ten(i), V(x)]), ...ph.map(([a, b], i) => [ten(r.length + i), phuc(a, b)])];
+      const dong = [...r.map((x, i) => [ten(i), V(x)]), ...ph.map(([a, b], i) => [ten(r.length + i), phuc(a, b, dang)])];
       if (n < 4) nghiemDT(g.slice(0, -1).map((a, i) => nhan(a, nguyen(n - i)))).forEach((x, i, ds) => {
         if (n !== 2 && ds.length !== 2) return;
         const lon = n === 2 ? g[0].v < 0 : (g[0].v > 0) === (i === 0), t = lon ? W("Max", n === 2 ? "GTLN" : "Cực đại") : W("Min", n === 2 ? "GTNN" : "Cực tiểu");
@@ -12194,7 +12209,7 @@ const MayTinh = (() => {
     const du = can(voHuong(u, u)), dv = can(voHuong(v, v)), dong = [[`${U}+${W_}`, vec(u.map((x, i) => cong(x, v[i])))], [`${U}−${W_}`, vec(u.map((x, i) => tru(x, v[i])))], [`${U}·${W_}`, V(voHuong(u, v))]];
     if (n === 3) dong.push([`${U}×${W_}`, vec([[1, 2], [2, 0], [0, 1]].map(([i, j]) => tru(nhan(u[i], v[j]), nhan(u[j], v[i]))))]);
     dong.push([`|${U}|`, V(du)], [`|${W_}|`, V(dv)]);
-    if (du.v && dv.v) dong.push([W("Angle", "Góc"), viet(nguocLG("cos", so(Math.max(-1, Math.min(1, voHuong(u, v).v / (du.v * dv.v)))), st.goc)) + (st.goc === "D" ? "°" : "")]);
+    if (du.v && dv.v) dong.push([W("Angle", "Góc"), viet(nguocLG("cos", so(Math.max(-1, Math.min(1, voHuong(u, v).v / (du.v * dv.v)))), st.goc), dang) + (st.goc === "D" ? "°" : "")]);
     return { dong };
   }
 
@@ -12227,7 +12242,8 @@ const MayTinh = (() => {
     ung: () => ["Chọn ứng dụng", XEP[st.kieu].map((k, i) => muc(k, nhoHon() ? TEN_UNG[k][0] : k === "pt" && +st.kieu === 880 ? W("Equation", "Phương trình") : W(TEN_UNG[k][1], TEN_UNG[k][2]), +st.kieu === 580 ? "123456789AB"[i] : undefined)), { cot: 2 }],
     pt: () => ["Phương trình", nhoHon()
       ? [["a<sub>n</sub>X+b<sub>n</sub>Y=c<sub>n</sub>", () => moBangNhap("pt", "h2")], ["a<sub>n</sub>X+b<sub>n</sub>Y+c<sub>n</sub>Z=d<sub>n</sub>", () => moBangNhap("pt", "h3")], ...[2, 3].map((n) => [daThuc(n, "=0"), () => moBangNhap("pt", `b${n}`)])]
-      : [[W("Simul Equation", "Hệ phương trình"), moUng("hept")], [W("Polynomial", "Đa thức"), moUng("dathuc")]]],
+      : [[W("Simul Equation", "Hệ phương trình"), moUng("hept")], [W("Polynomial", "Đa thức"), moUng("dathuc")], ...(+st.kieu === 880 ? [["Solver", () => { UNG.tinh(); st.giai = 1; }]] : [])]],
+    gian: () => ["Ẩn cần tìm", cacBien(st.b).map((x) => [`<i>${x}</i>`, () => nhapDau(x)]), { dau: W("Solve Target", "Ẩn cần tìm") }],
     hept: () => ["Hệ phương trình, số ẩn", bacs().map((n) => [W(`${n} Unknowns`, `${n} ẩn`), () => moBangNhap("pt", `h${n}`), , `${n}`]), { hoi: W(["Simul Equation", "Number of", " Unknowns?", "Select 2~4"], ["Hệ phương trình", "Số ẩn?", "", "Chọn 2~4"]) }],
     dathuc: () => ["Phương trình đa thức, bậc", bacs().map((n) => [daThuc(n, ""), () => moBangNhap("pt", `b${n}`), , `${n}`]), { hoi: W(["Polynomial", "Degree?", "", "Select 2~4"], ["Đa thức", "Bậc?", "", "Chọn 2~4"]) }],
     bpt: () => ["Bất phương trình, bậc", bacs().map((n) => [daThuc(n, ""), moUng("bptd", { n }), , nhoHon() ? undefined : `${n}`]), nhoHon() ? {} : { hoi: W(["Polynomial", "Degree?", "", "Select 2~4"], ["Đa thức", "Bậc?", "", "Chọn 2~4"]) }],
@@ -12285,32 +12301,35 @@ const MayTinh = (() => {
     nguyento: () => ["Bảng tuần hoàn", NGUYEN_TO.map((x) => [x.kh, () => [...x.v].forEach((c) => chen(c))])],
     congcu: () => ["Công cụ", st.f?.loai === "tk" && !st.f.xong ? [[W("Edit", "Sửa bảng"), moUng("tksua")], [W("Frequency", "Tần số"), moUng("tkts")], [W("Sort", "Sắp xếp"), moUng("tkxep")]]
       : [...(st.tkd && !st.f ? [[W("Statistics Editor", "Bảng số liệu"), veSoLieu], ...(st.tkd.f.kieu === "1" ? [[W("1-Var Results", "Kết quả 1 biến"), () => { veSoLieu(); xemBang({ xem: "1v" }); }]] : [[W("2-Var Results", "Kết quả 2 biến"), () => { veSoLieu(); xemBang({ xem: "2v" }); }], [W("Reg Results", "Kết quả hồi quy"), moUng("tkhq", { lam: "r" })], [W("Select Reg Type", "Chọn dạng hồi quy"), moUng("tkhq", { lam: "t" })]])] : []),
-        [W("Undo", "Hoàn tác"), () => LENH.undo()], [W("CALC", "CALC: thay số"), () => batDauChu("calc")], ...(st.i ? [] : [[W("SOLVE", "SOLVE: tìm nghiệm"), () => batDauChu("solve")]]), [W("History", "Lịch sử"), () => { xemLS = true; }]]],
-    format: () => ["Cách viết kết quả", [["Standard", "Chuẩn", "c"], ["Decimal", "Thập phân", "t"], ...(st.i ? [["Rectangular Coord", "Dạng đại số", "dd"], ["Polar Coord", "Dạng lượng giác", "cc"]] : [["Prime Factor", "Thừa số nguyên tố", "f"], ["Mixed Fraction", "Hỗn số", "h"]]), ["ENG Notation", "Dạng kĩ thuật", 1], ...(st.i ? [] : [["Sexagesimal", "Độ, phút, giây", "d"]])].map(([a, b, d]) => d === "dd" || d === "cc" ? [W(a, b), () => { if (st.kq) st.kq.cuc = d === "cc" ? 1 : 0; }, !!st.kq?.i && !!st.kq.cuc === (d === "cc")] : [W(a, b), () => { if (st.kq) st.kq.d = d; }, st.kq?.d === d])],
+        [W("Undo", "Hoàn tác"), () => LENH.undo()], ...(dangGiai() ? [] : [[W("CALC", "CALC: thay số"), () => batDauChu("calc")]]), [W("History", "Lịch sử"), () => { xemLS = true; }]]],
+    format: () => ["Cách viết kết quả", [["Standard", "Chuẩn", "c"], ["Decimal", "Thập phân", "t"], ...(st.i ? [["Rectangular Coord", "Dạng đại số", "dd"], ["Polar Coord", "Dạng lượng giác", "cc"]] : [["Prime Factor", "Thừa số nguyên tố", "f"], ["Mixed Fraction", "Hỗn số", "h"]]), ["ENG Notation", "Dạng kĩ thuật", 1], ...(st.i ? [] : [["Sexagesimal", "Độ, phút, giây", "d"]])].map(([a, b, d]) => d === "dd" || d === "cc" ? [W(a, b), () => { if (st.kq) st.kq.cuc = d === "cc" ? 1 : 0; }, !!st.kq?.i && !!st.kq.cuc === (d === "cc")] : [W(a, b), () => datDang(d), dangHien() === d])],
   };
   const LENH_KQ = () => { const f = st.f; if (f?.loai === "tk" && !f.xong && coSoLieu(f)) xongBang(); };
   /** Bảng chọn đang mở, kèm cách bày: lưới biểu tượng, số cột, trang đang xem, mục đang trỏ. */
   function docMenu() {
     const m = st.menu, k = +st.kieu, [tua, ds, o = {}] = MENU[m.ten](), nt = m.ten === "nguyento", luoi = m.ten === "ung" && k !== 570, cot = luoi ? (k === 580 ? 4 : 3) : k !== 880 && o.cot || 1;
     const cuon = luoi || nt || k === 880, co = cuon ? ds.length : 4 * cot, sotr = Math.ceil(ds.length / co), tr = Math.min(m.tr ?? 0, sotr - 1);
-    return { tua, ds, luoi, nt, cot, co, sotr, tr, hoi: k !== 880 && o.hoi, i: cuon ? Math.min(m.i ?? 0, ds.length - 1) : -1 };
+    return { tua, ds, luoi, nt, cot, co, sotr, tr, dau: o.dau, hoi: k !== 880 && o.hoi, i: cuon ? Math.min(m.i ?? 0, ds.length - 1) : -1 };
   }
   const phimMuc = (M, i) => M.ds[i][3] ?? (i >= M.tr * M.co && i < (M.tr + 1) * M.co && i % M.co < 9 ? String(i % M.co + 1) : "");
   function chonMenu(i) {
     const m = st.menu, { ds } = docMenu();
     if (!ds[i]) return;
-    if (m.ten === "ung") { st.tkd = null; st.i = 0; }
+    if (m.ten === "ung") { st.tkd = null; st.i = 0; st.giai = 0; }
     ds[i][1]();
     if (st.menu === m) st.menu = null;
   }
   function nho(x) {
-    if (!st.kq && st.b.length && !st.f) lamBang();
+    if (!st.kq && st.b.length && !st.f && !dangGiai()) lamBang();
     if (st.kq) st.bien[x] = chiSoNho(st.kq);
   }
 
   /* ---------- Lệnh ---------- */
+  /* Cách viết kết quả đang hiện: của phép tính, hoặc của màn hình nghiệm phương trình */
+  const dangHien = () => st.f?.xong ? st.f.d ?? (st.tp ? "t" : "c") : st.kq?.d, datDang = (d) => { if (st.f?.xong) st.f.d = d; else if (st.kq) st.kq.d = d; };
   function kqMoi(r, tp) { if (r.i) Object.assign(r, { cuc: r.cuc ?? st.cuc, goc: st.goc }); st.kq = { ...r, d: tp ? "t" : "c" }; st.ans = chiSoNho(r); }
   function lamBang(tp) {
+    if (dangGiai() && (!st.f || st.f.loai === "solve")) return buocGiai();
     if (st.f) {
       if (!st.f.xong) return nhanO();
       const k = st.loi ? null : ketQuaBang(st.f);
@@ -12327,7 +12346,7 @@ const MayTinh = (() => {
     if (r.them && r.ten) { st.bien.x = st.ans; st.bien.y = r.them[0][1]; }
   }
   function xemCu(b) {
-    const ds = st.ls.filter((x) => x.b);
+    const ds = st.ls.filter((x) => x.b && (+st.kieu !== 880 || !!x.s === dangGiai()));
     if (!ds.length) return;
     const i = st.vi < 0 ? (b < 0 ? ds.length - (st.kq && ds.length > 1 ? 2 : 1) : -1) : st.vi + b;
     if (i < 0 || i >= ds.length) return;
@@ -12335,7 +12354,7 @@ const MayTinh = (() => {
   }
   function moLai(x) {
     st.menu = null; st.loi = ""; st.lap = "";
-    st.i = x.i ? 1 : 0;
+    st.i = x.i ? 1 : 0; st.giai = x.s ? 1 : 0;
     if (x.f) { st.f = { ...chep(x.f), i: 0, xong: 1 }; st.kq = null; datB([]); return; }
     st.f = null; datB(chep(x.b)); st.kq = { ...chep(x.r), d: x.d ?? (st.tp ? "t" : "c") };
   }
@@ -12348,16 +12367,15 @@ const MayTinh = (() => {
       const n = cotTK(f).length, d = f.i - f.i % n; if (!f.gt[d]) return;
       f.gt.splice(d, n); f.i = Math.min(f.i, f.gt.length - 1);
     },
-    ac: () => { st.loi = ""; cho = ""; st.lap = ""; if (st.f?.xong) { st.f.xong = 0; st.f.i = 0; } else if (st.f && !st.b.length) { st.f.ds ? (datB(st.f.b), st.f = null) : moBangNhap(st.f.loai, st.f.kieu, { ...(st.f.cc ? { cc: st.f.cc } : {}), ...(st.f.hq ? { hq: st.f.hq } : {}) }); } else datB([]); st.kq = null; st.vi = -1; },
-    on: () => { st.f = null; st.tkd = null; st.i = 0; st.menu = null; st.loi = ""; st.lap = ""; st.kq = null; st.vi = -1; cho = ""; datB([]); },
-    lui: () => { if (st.loi) { st.loi = ""; return; } if (st.f?.ds) { datB(st.f.b); st.f = null; } else if (st.f?.xong) { st.f.xong = 0; st.f.i = 0; } else if (st.f) { st.f = null; datB([]); } else if (!veSua() && st.tkd && !st.b.length) veSoLieu(); },
+    ac: () => { st.loi = ""; cho = ""; st.lap = ""; if (dangGiai() && st.kq) { st.kq = null; return; } if (st.f?.xong) { st.f.xong = 0; st.f.i = 0; } else if (st.f && !st.b.length) { st.f.ds ? (datB(st.f.b), st.f = null) : moBangNhap(st.f.loai, st.f.kieu, { ...(st.f.cc ? { cc: st.f.cc } : {}), ...(st.f.hq ? { hq: st.f.hq } : {}) }); } else datB([]); st.kq = null; st.vi = -1; },
+    on: () => { st.f = null; st.tkd = null; st.i = 0; st.giai = 0; st.menu = null; st.loi = ""; st.lap = ""; st.kq = null; st.vi = -1; cho = ""; datB([]); },
+    lui: () => { if (st.loi) { st.loi = ""; return; } if (dangGiai() && (st.kq || st.f?.ds)) { if (st.f) { datB(st.f.b); st.f = null; } st.kq = null; return chonAn(); } if (st.f?.ds) { datB(st.f.b); st.f = null; } else if (st.f?.xong) { st.f.xong = 0; st.f.i = 0; } else if (st.f) { st.f = null; datB([]); } else if (!veSua() && st.tkd && !st.b.length) veSoLieu(); },
     trai: () => { if (st.f?.xong) return; if (veSua()) { st.c = [st.b.length]; return; } if (!diNgang(-1) && st.f && !st.b.length) st.f.i = Math.max(0, st.f.i - 1); },
     phai: () => { if (st.f?.xong) return; if (veSua()) { st.c = [0]; return; } if (!diNgang(1) && st.f && !st.b.length) st.f.i = Math.min(st.f.gt.length - 1, st.f.i + 1); },
     len: () => doc(-1), xuong: () => doc(1), tranglen: () => cuonMan(-1), trangxuong: () => cuonMan(1),
-    sd: () => { if (st.kq) st.kq.d = st.kq.d === "t" ? "c" : "t"; }, hon: () => { if (st.kq) st.kq.d = st.kq.d === "h" ? "c" : "h"; },
-    fact: () => { if (st.kq) st.kq.d = "f"; },
-    eng: () => { if (st.i) chen("i"); else if (st.kq) st.kq.d = typeof st.kq.d === "number" ? st.kq.d + 1 : 1; }, engl: () => { if (st.i) chen("ang"); else if (st.kq) st.kq.d = typeof st.kq.d === "number" ? st.kq.d - 1 : 0; },
-    cplx: () => { if (st.i) st.menu = { ten: "cplx" }; else { st.tkd = null; UNG.sophuc(); } }, calc: () => batDauChu("calc"), solve: () => batDauChu("solve"),
+    sd: () => datDang(dangHien() === "t" ? "c" : "t"), hon: () => datDang(dangHien() === "h" ? "c" : "h"), fact: () => datDang("f"),
+    eng: () => { const d = dangHien(); if (st.i) chen("i"); else datDang(typeof d === "number" ? d + 1 : 1); }, engl: () => { const d = dangHien(); if (st.i) chen("ang"); else datDang(typeof d === "number" ? d - 1 : 0); },
+    cplx: () => { if (st.i) st.menu = { ten: "cplx" }; else { st.tkd = null; st.giai = 0; UNG.sophuc(); } }, calc: () => batDauChu("calc"), solve: () => batDauChu("solve"),
     sto: () => { cho = "sto"; }, rcl: () => { cho = "rcl"; },
     ins: () => { insCho = true; }, undo: () => { if (!st.lui || st.f) return; const b = st.b; st.b = st.lui; st.lui = b; st.c = [st.b.length]; st.kq = null; st.loi = ""; },
     off: () => may.querySelector('[data-mt="dong"]').click(), ketqua: () => st.f?.loai === "tk" && !st.f.xong ? LENH_KQ() : UNG.tk(),
@@ -12367,6 +12385,7 @@ const MayTinh = (() => {
   function cuonMan(b) { const o = man.querySelector(".mt-cuon"); if (o) o.scrollTop += b * o.clientHeight * .8; }
   function doc(b) {
     if (st.f) {
+      if (st.f.loai === "solve" && dangGiai() && !st.b.length) { st.f.san = b > 0 ? 1 : 0; return; }
       if (st.f.xong) { const k = st.loi ? null : ketQuaBang(st.f); if (k?.tung) st.f.xong = Math.max(1, Math.min(k.dong.length, st.f.xong + b)); else cuonMan(b * .5); return; }
       if (diDoc(b) || st.b.length) return;
       const n = mau(st.f).cot?.length ?? 1, i = st.f.i + b * n;
@@ -12399,7 +12418,7 @@ const MayTinh = (() => {
     } else {
       const giu = viec === ">shift" || viec === ">alpha";
       if (viec.startsWith(">m:")) st.menu = { ten: viec.slice(3) };
-      else if (viec.startsWith(">u:")) { st.menu = null; st.tkd = null; st.i = 0; UNG[viec.slice(3)](); }
+      else if (viec.startsWith(">u:")) { st.menu = null; st.tkd = null; st.i = 0; st.giai = 0; UNG[viec.slice(3)](); }
       else if (viec[0] === ">") LENH[viec.slice(1)]();
       else if (!st.f?.xong) chen(viec);
       if (!giu) sh = "";
@@ -12429,7 +12448,7 @@ const MayTinh = (() => {
     return h.replace(/<i>d(x?)<\/i>/g, (_, x) => k ? `d${x}` : to("d") + (x && to(x))).replace(/<i>([a-z])<\/i>/g, (_, c) => to(c)).replace(/(mt-ng"[^>]*>)([a-z])/g, (_, a, c) => a + to(c)).replaceAll("<dt>x=", `<dt>${to("x")}=`);
   }
   const dongKQ = (r, d) => (r.ten ? `<i>${r.ten}</i>=` : "") + viet(r, d) + (r.them ? r.them.map(([t, x]) => `<small>${t === "Dư" ? W("R=", "Dư ") : `${t}=`}${viet(x, d)}</small>`).join("") : "");
-  const oGT = (o) => !o ? "" : o.v ? viet(o.v) : veHang(o.b);
+  const oGT = (o, f) => !o ? "" : o.v ? viet(o.v, f.loai === "tk" || f.loai === "bang" ? "t" : "c") : veHang(o.b);
   const TRO = '<span class="mt-tro"></span>';
   function veBang(f) {
     const m = mau(f), to = !nhoHon();
@@ -12440,10 +12459,10 @@ const MayTinh = (() => {
       const i = Math.min(f.xong, k.dong.length) - 1, [t, x] = k.dong[i];
       return `${to && /^[bh]/.test(f.kieu) ? `<div class="mt-nho">${m.ten}</div>` : ""}<dl class="mt-kqb mt-tung"><div><dt>${t ? `${t}=` : ""}</dt><dd>${x}</dd></div></dl>${k.dong.length > 1 ? `<span class="mt-con">${i ? "▲" : ""}${i < k.dong.length - 1 ? "▼" : ""}</span>` : ""}`;
     }
-    const nhapO = (i) => i === f.i && st.b.length, chu_ = (i) => oGT(f.gt[i]) || (m.mo || laHam(f, i) ? "" : "0");
-    const o = (i) => `<button type="button" tabindex="-1" data-o="${i}"${i === f.i ? ' class="mt-dang"' : ""}>${chu_(i)}</button>`;
+    const nhapO = (i) => i === f.i && st.b.length, chu_ = (i) => oGT(f.gt[i], f) || (m.mo || laHam(f, i) ? "" : "0");
+    const giai = f.loai === "solve" && dangGiai(), o = (i) => `<button type="button" tabindex="-1" data-o="${i}"${i === f.i && !(giai && f.san) ? ' class="mt-dang"' : ""}>${chu_(i)}</button>`;
     let than, duoi = "";
-    if (m.doc) than = `<div class="mt-doc">${m.doc.map((t, i) => `<div><span>${t}${f.loai === "bang" || f.ds ? "=" : ":"}</span>${nhapO(i) ? "" : o(i)}${nhapO(i) ? `<span class="mt-bt">${veHang(st.b, st.c)}</span>` : ""}</div>`).join("")}</div>`;
+    if (m.doc) than = `<div class="mt-doc">${m.doc.map((t, i) => `<div><span>${t}${f.loai === "bang" || f.ds ? "=" : ":"}</span>${nhapO(i) ? "" : o(i)}${nhapO(i) ? `<span class="mt-bt">${veHang(st.b, st.c)}</span>` : ""}</div>`).join("")}${giai ? `<div><button type="button" tabindex="-1" data-chay="1" class="mt-chay${f.san && !st.b.length ? " mt-dang" : ""}">${W("Execute", "Thực hiện")}</button></div>` : ""}</div>`;
     else {
       const n = m.cot.length, A = AN_LON(), he = f.loai === "pt" && f.kieu[0] === "h", sau = (c) => he ? (c < n - 1 ? (c < n - 2 ? `${A[c]}+` : `${A[c]}=`) : "") : n - 1 - c > 1 ? `${A[0]}${MU(n - 1 - c)}+` : n - 1 - c ? `${A[0]}+` : f.loai === "bpt" ? `${thoat(f.kieu[2])}0` : "";
       if (to && /^(pt|bpt)$/.test(f.loai)) than = `<div class="mt-pttr${he ? " mt-he" : ""}">${he ? "" : `<div class="mt-nho">${m.ten}</div>`}${Array.from({ length: f.gt.length / n }, (_, h) => `<div>${Array.from({ length: n }, (_, c) => o(h * n + c) + sau(c)).join("")}</div>`).join("")}</div>`;
@@ -12464,7 +12483,7 @@ const MayTinh = (() => {
       return `<div class="mt-ung">${xem.map(([x, i]) => nut(i, `${x[4]}${k5 ? `<b>${x[3]}</b>` : `<span>${x[0]}</span>`}`)).join("")}</div>${k5 ? `<div class="mt-ung-ten">${M.ds[M.i][3]}:${M.ds[M.i][0]}</div>` : ""}<span class="mt-con">${dau ? "▲" : ""}${dau < soH - 2 ? "▼" : ""}</span>`;
     }
     const ds = M.ds.map((x, i) => [x, i]).slice(M.tr * M.co, (M.tr + 1) * M.co), t8 = +st.kieu === 880;
-    return `<div class="mt-cuon"><div class="mt-menu mt-c${M.cot}" role="group" aria-label="${M.tua}">${ds.map(([x, i]) => nut(i, `${t8 ? "" : `${phimMuc(M, i)}:`}<span>${x[0]}</span>${x[2] ? "<em>✓</em>" : ""}`)).join("")}</div></div>${M.sotr > 1 ? `<span class="mt-con">${M.tr ? "▲" : ""}${M.tr < M.sotr - 1 ? "▼" : ""}</span>` : ""}${t8 && M.ds.length > 4 ? `<span class="mt-con">${M.i ? "▲" : ""}${M.i < M.ds.length - 1 ? "▼" : ""}</span>` : ""}`;
+    return `${M.dau ? `<div class="mt-nho">${M.dau}</div>` : ""}<div class="mt-cuon"><div class="mt-menu mt-c${M.cot}" role="group" aria-label="${M.tua}">${ds.map(([x, i]) => nut(i, `${t8 ? "" : `${phimMuc(M, i)}:`}<span>${x[0]}</span>${x[2] ? "<em>✓</em>" : ""}`)).join("")}</div></div>${M.sotr > 1 ? `<span class="mt-con">${M.tr ? "▲" : ""}${M.tr < M.sotr - 1 ? "▼" : ""}</span>` : ""}${t8 && M.ds.length > 4 ? `<span class="mt-con">${M.i ? "▲" : ""}${M.i < M.ds.length - 1 ? "▼" : ""}</span>` : ""}`;
   }
   function ve() {
     cachSo = st.so; dungViet = false;
@@ -12473,7 +12492,7 @@ const MayTinh = (() => {
     if (st.menu) than = veMenu();
     else if (st.loi) than = `<div class="mt-loi" aria-live="polite"><div class="mt-kq">${W(...LOI[st.loi])}</div><div>&nbsp;</div><div>[AC]${W("  :Cancel", ": Hủy")}</div><div>[◀][▶]${W(":Goto", ": Sửa lại")}</div></div>`;
     else if (st.f) than = veBang(st.f);
-    else than = `<div class="mt-bt">${st.b.length ? veHang(st.b, st.kq ? null : st.c) : TRO}</div><div class="mt-kq" aria-live="polite">${st.kq ? dongKQ(st.kq, st.kq.d) : st.tkd && !st.b.length ? `<small>${W("Statistics", "Tính thống kê")}</small><small>${st.tkd.f.kieu === "1" ? W("1-Variable", "1 biến") : DANG_HQ[st.tkd.hq]}</small>` : ""}</div>`;
+    else than = `<div class="mt-bt">${st.b.length ? veHang(st.b, st.kq ? null : st.c) : TRO}</div><div class="mt-kq" aria-live="polite">${st.kq ? dongKQ(st.kq, st.kq.d) : dangGiai() && !st.b.length ? `<small>Solver</small><small>${W("Enter an equation", "Nhập phương trình")}</small>` : st.tkd && !st.b.length ? `<small>${W("Statistics", "Tính thống kê")}</small><small>${st.tkd.f.kieu === "1" ? W("1-Variable", "1 biến") : DANG_HQ[st.tkd.hq]}</small>` : ""}</div>`;
     man.classList.toggle("mt-viet", k === 580 && st.ng[580] === "v");
     man.innerHTML = `<div class="mt-tt">${tt.map((x) => `<span${x === "√" ? ' class="mt-khcan"' : ""}>${x}</span>`).join("")}</div>${chuMan(than)}`;
     may.classList.toggle("mt-s", sh === "s"); may.classList.toggle("mt-a", sh === "a");
@@ -12516,7 +12535,7 @@ const MayTinh = (() => {
   function bat(kieu) {
     const dang = st.mo && +st.kieu === +kieu;
     st.mo = dang ? 0 : 1; st.gon = 0;
-    if (!dang) { if (+st.kieu !== +kieu) { st.menu = null; if (st.loi === "chuaco") st.loi = ""; } st.kieu = +kieu; sh = cho = ""; insCho = false; if (st.f?.loai === "bang" && st.f.gt.length !== (+kieu === 570 ? 4 : 5)) { st.f = null; datB([]); } dungPhim(); ve(); }
+    if (!dang) { if (+st.kieu !== +kieu) { st.menu = null; if (st.f?.loai === "solve") { datB(st.f.b); st.f = null; } if (st.loi === "chuaco") st.loi = ""; } st.kieu = +kieu; sh = cho = ""; insCho = false; if (st.f?.loai === "bang" && st.f.gt.length !== (+kieu === 570 ? 4 : 5)) { st.f = null; datB([]); } dungPhim(); ve(); }
     datCho(); luu();
     if (st.mo) man.focus({ preventScroll: true });
   }
@@ -12538,7 +12557,8 @@ const MayTinh = (() => {
       const b = e.target.closest("button"), d = b?.dataset;
       if (d?.p) { const p = PHIM.get(d.p); bam((sh === "s" ? p[4] : sh === "a" ? p[6] : null) ?? p[2], p); }
       else if (d?.m) { if (st.menu?.ten === "nguyento" && +d.m !== (st.menu.i ?? 0)) st.menu.i = +d.m; else chonMenu(+d.m); ve(); ghiNhanh(); }   // bảng tuần hoàn: chạm lần đầu để xem, chạm lần nữa để chèn
-      else if (d?.o) { datB([]); st.f.i = +d.o; ve(); ghiNhanh(); }
+      else if (d?.chay) { if (st.b.length) nhanO(); if (!st.loi && st.f && !st.b.length) xongChu(st.f); ve(); ghiNhanh(); }
+      else if (d?.o) { datB([]); st.f.san = 0; st.f.i = +d.o; ve(); ghiNhanh(); }
       else if (d?.ls) { moLai(st.ls[+d.ls]); xemLS = false; ve(); ghiNhanh(); man.focus({ preventScroll: true }); }
       else if (d?.mt === "ls") { xemLS = !xemLS; if (st.gon) st.gon = 0; ve(); datCho(); luu(); }
       else if (d?.mt === "xoals") o.hoi("Xóa hết lịch sử máy tính? Tiến độ học không bị ảnh hưởng.", "Xóa lịch sử", "Giữ lại", () => { st.ls = []; st.vi = -1; ve(); luu(); });
