@@ -975,8 +975,8 @@ body.dang-thi .loi-ve { display: none; }
 .mt-phim { position: relative; }
 .mt .mt-p { position: absolute; transform: translate(-50%, -50%); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .mt .mt-p::before { content: ""; position: absolute; inset: -.95em -.18em -.08em; }
-.mt-tren { position: absolute; left: 50%; bottom: calc(100% + .1em); transform: translateX(-50%); display: flex; gap: .32em; align-items: flex-end; justify-content: center; white-space: nowrap; line-height: 1; pointer-events: none; }
-.mt-tren > span { font-size: .62em; } .mt-tren :is(sup, sub) { font-size: .8em; line-height: 0; } .mt-tren .mt-ps { font-size: .62em; line-height: 1; } .mt-tren i, .mt-nut i { font-family: "Vo Toan", serif; }
+.mt-tren { position: absolute; left: 50%; bottom: calc(100% + .1em); transform: translateX(-50%); display: flex; gap: .28em; align-items: flex-end; justify-content: center; white-space: nowrap; line-height: 1; pointer-events: none; }
+.mt-tren > span { font-size: .68em; font-weight: 600; } .mt-tren :is(sup, sub) { font-size: .86em; line-height: 0; } .mt-tren svg { display: block; width: 1.65em; height: 1.32em; fill: none; stroke: currentColor; stroke-width: 1.5; } .mt-tren i, .mt-nut i { font-family: "Vo Toan", serif; }
 .mt-vang { color: var(--vang); } .mt-do { color: var(--do-may); } .mt-trang { color: var(--trang); }
 .mt-nut { position: relative; display: grid; place-items: center; width: 100%; height: 100%; line-height: 1; white-space: nowrap; }
 .mt-nut .mt-ps { font-size: .62em; } .mt-nut :is(sup, sub) { font-size: .68em; line-height: 0; }
@@ -996,8 +996,8 @@ body.dang-thi .loi-ve { display: none; }
 .mt-ok .mt-nut { background: var(--trang); color: var(--vo) !important; font-weight: 700; }
 .mt-xoa .mt-nut { background: var(--p-xoa); color: var(--p-xoa-chu); font-size: 1.08em; }
 .mt .mt-nhan .mt-nut { background: var(--nhan); color: var(--nhan-chu); }
-.mt .mt-nvang .mt-nut { background: #e8bf4a; } .mt .mt-ndo .mt-nut { background: #ec7d8d; }
-.mt[data-kieu="880"] .mt-kphu em { display: block; width: .7em; height: .7em; border: .1em solid currentColor; border-radius: 50%; }
+.mt .mt-nvang .mt-nut { background: #e8bf4a; color: #2b1e00 !important; } .mt .mt-ndo .mt-nut { background: #ec7d8d; color: #3a0710 !important; }
+.mt .mt-chuphim .mt-nut { font-size: .68em; font-weight: 700; border-radius: .6em; box-shadow: 0 .16em 0 var(--bong); } .mt[data-kieu="880"] .mt-kham.mt-chuphim .mt-nut { font-size: .8em; border-radius: .5em; }
 .mt[data-kieu="880"] .mt-nho .mt-nut { font-size: .68em; } .mt[data-kieu="880"] .mt-nhan .mt-nut { font-size: 1.02em; }
 /* SHIFT và ALPHA đang bật */
 .mt-s .mt-p[aria-label="Chức năng vàng"] .mt-nut { outline: .18em solid #f0c23c; outline-offset: .1em; } .mt-a .mt-p[aria-label="Chữ đỏ"] .mt-nut { outline: .18em solid #ec5f76; outline-offset: .1em; }
@@ -1057,7 +1057,7 @@ body.dang-thi .loi-ve { display: none; }
 <a class="loi-ve" id="loi-ve" hidden></a>
 <main id="noi-dung" tabindex="-1"></main>
 <section class="mt" id="may-tinh" aria-label="Máy tính cầm tay" hidden>
-  <div class="mt-dau-may"><span class="mt-doi" role="group" aria-label="Kiểu máy"><button type="button" data-mt="k" data-k="570" aria-label="Máy 570">570</button><button type="button" data-mt="k" data-k="580" aria-label="Máy 580">580</button><button type="button" data-mt="k" data-k="880" aria-label="Máy 880">880</button></span>
+  <div class="mt-dau-may"><span class="mt-doi" role="group" aria-label="Kiểu máy"><button type="button" data-mt="k" data-k="570" aria-label="Máy 67">67</button><button type="button" data-mt="k" data-k="580" aria-label="Máy 68">68</button><button type="button" data-mt="k" data-k="880" aria-label="Máy 69">69</button></span>
     <button type="button" data-mt="ls" aria-pressed="false">Lịch sử</button>
     <button type="button" data-mt="gon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <button type="button" data-mt="dong" aria-label="Tắt máy tính" title="Tắt máy tính"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></svg></button>
@@ -11905,7 +11905,7 @@ const MayTinh = (() => {
      x theo phần trăm bề ngang, y và cỡ phím theo em (máy rộng 20em); nen là mép trên của khay phím số. */
   const O = '<i class="mt-ob"></i>', ob = (x) => x.replaceAll("#", O);
   const N = {
-    ps: [PS(O, O), "Phân số", "#frac"], can: [CAN(O), "Căn bậc hai", "#can"], bp: ["<i>x</i>²", "Bình phương", "sq"], mu: [ob("<i>x</i><sup>#</sup>"), "Lũy thừa", "#mu"],
+    ps: [`<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.500 6h9M3.700.700h4.600v3.400H3.700zM3.700 7.900h4.600v3.400H3.700z"/></svg>`, "Phân số", "#frac"], can: [CAN(O), "Căn bậc hai", "#can"], bp: ["<i>x</i>²", "Bình phương", "sq"], mu: [ob("<i>x</i><sup>#</sup>"), "Lũy thừa", "#mu"],
     lg: [ob("log<sub>#</sub>#"), "Lôgarit cơ số bất kì", "#logc"], sin: ["sin", "sin", "sin("], cos: ["cos", "côsin", "cos("], tan: ["tan", "tang", "tan("],
     mo: ["(", "Mở ngoặc", "("], dong: [")", "Đóng ngoặc", ")"], tp: [ob("∫<sub>#</sub><sup>#</sup>"), "Tích phân", "#tp"], nd: ["<i>x</i>⁻¹", "Nghịch đảo", "inv"],
     m10: ["×10<sup><i>x</i></sup>", "Nhân mười mũ", "#m10"], ans: ["Ans", "Kết quả vừa tính", "Ans"], ln: ["ln", "Lôgarit tự nhiên", "ln(", ob("<i>e</i><sup>#</sup>"), "#emu"],
@@ -11914,47 +11914,50 @@ const MayTinh = (() => {
   const SIN = ["sin⁻¹", "asin("], COS = ["cos⁻¹", "acos("], TAN = ["tan⁻¹", "atan("], s1 = (n) => [String(n), `Số ${n}`, String(n)];
   const ve12 = (d) => `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${d}"/></svg>`;
   const LEN = [ve12("m2 8 4-4 4 4"), "Lên", ">len"], XUONG = [ve12("m2 4 4 4 4-4"), "Xuống", ">xuong"], TRAI = [ve12("M8 2 4 6l4 4"), "Sang trái", ">trai"], PHAI = [ve12("m4 2 4 4-4 4"), "Sang phải", ">phai"];
-  const nho4 = (a, b, c, d) => [["", "Chức năng vàng", ">shift", "SHIFT"], ["", "Chữ đỏ", ">alpha", , , "ALPHA"], ["", a, ">m:ung", "SETUP", ">m:caidat", , , b], ["", "Bật lại từ đầu", ">on", , , , , "ON"]];
-  const hon_ = ob("#") + PS(O, O);
+  /* Bốn phím điều khiển mang tên ngay trên mặt phím, không để phím trống */
+  const SHIFT_ = ["SHIFT", "Chức năng vàng", ">shift", , , , , , "chuphim"], ON_ = ["ON", "Bật lại từ đầu", ">on", , , , , , "chuphim"];
+  const nho4 = (ten, chu) => [SHIFT_, ["ALPHA", "Chữ đỏ", ">alpha", , , , , , "chuphim"], [chu, ten, ">m:ung", "SETUP", ">m:caidat", , , , "chuphim"], ON_];
+  /* Hỗn số vẽ thấp để nằm gọn giữa hai hàng phím */
+  const hon_ = '<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 4.500h5.500v7H1zM9.500 8H19M11.500 1h5.500v4.500h-5.500zM11.500 10.500h5.500V15h-5.500z"/></svg>';
   const MAY = {
     570: {
-      ten: "HL-570", cao: 27.3, nen: 14.35,
+      ten: "HL-67", cao: 27.3, nen: 13.95,
       bo: [
-        { lop: "tron", x: [14.6, 29.2, 71, 84.5], y: 3, w: 11.6, h: 1.9, p: nho4("Chọn chế độ", "MODE") },
-        { lop: "ham", x: [14.6, 29.2, 72.5, 85.4], y: 6, w: 12.4, h: 1.5, p: [["CALC", "Tính theo giá trị của chữ", ">calc", "SOLVE", ">solve", "=", "="], [...N.tp, "<i>d</i>/<i>dx</i>", "#dh"], [...N.nd, "<i>x</i>!", "!"], [...N.lg, "Σ", "#tong", "Π", "#tich"]] },
-        { lop: "ham", x: [15.6, 29.4, 43.2, 57, 70.8, 84.6], y: 8.35, w: 12.4, h: 1.5, p: [[...N.ps, hon_, "#hon", "÷R", "rem"], [...N.can, "∛", "#can3"], [...N.bp, "<i>x</i>³", "cu"], [...N.mu, ob("<sup>#</sup>√"), "#cana"], ["log", "Lôgarit thập phân", "log(", ob("10<sup>#</sup>"), "#10mu"], N.ln] },
-        { lop: "ham", x: [15.6, 29.4, 43.2, 57, 70.8, 84.6], y: 10.7, w: 12.4, h: 1.5, p: [[...N.am, "∠", "ang", "A", "A"], [...N.dms, "FACT", ">fact", "B", "B"], ["hyp", "Hàm hypebol", ">m:hyp", "Abs", "#abs", "C", "C"], [...N.sin, ...SIN, "D", "D"], [...N.cos, ...COS, "E", "E"], [...N.tan, ...TAN, "F", "F"]] },
-        { lop: "ham", x: [15.6, 29.4, 43.2, 57, 70.8, 84.6], y: 13, w: 12.4, h: 1.5, p: [["RCL", "Gọi số nhớ", ">rcl", "STO", ">sto"], ["ENG", "Lũy thừa của nghìn", ">eng", "←", ">engl", "<i>i</i>", "i"], [...N.mo, "%", "%"], [...N.dong, ";", ";", "X", "x"], ["S⇔D", "Đổi phân số và thập phân", ">sd", PS("a", "b") + "⇔", ">hon", "Y", "y"], ["M+", "Cộng vào số nhớ M", ">mcong", "M−", ">mtru", "M", "M"]] },
+        { lop: "tron", x: [15.6, 29.4, 70.8, 84.6], y: 2.55, w: 12.4, h: 1.7, p: nho4("Chọn chế độ", "MODE") },
+        { lop: "ham", x: [15.6, 29.4, 70.8, 84.6], y: 5.35, w: 12.4, h: 1.5, p: [["CALC", "Tính theo giá trị của chữ", ">calc", "SOLVE", ">solve", "=", "="], [...N.tp, "<i>d</i>/<i>dx</i>", "#dh"], [...N.nd, "<i>x</i>!", "!"], [...N.lg, "Σ", "#tong", "Π", "#tich"]] },
+        { lop: "ham", x: [15.6, 29.4, 43.2, 57, 70.8, 84.6], y: 8.2, w: 12.4, h: 1.5, p: [[...N.ps, hon_, "#hon", "÷R", "rem"], [...N.can, "<sup>3</sup>√", "#can3"], [...N.bp, "<i>x</i>³", "cu"], [...N.mu, ob("<sup>#</sup>√"), "#cana"], ["log", "Lôgarit thập phân", "log(", ob("10<sup>#</sup>"), "#10mu"], N.ln] },
+        { lop: "ham", x: [15.6, 29.4, 43.2, 57, 70.8, 84.6], y: 10.55, w: 12.4, h: 1.5, p: [[...N.am, "∠", "ang", "A", "A"], [...N.dms, "FACT", ">fact", "B", "B"], ["hyp", "Hàm hypebol", ">m:hyp", "Abs", "#abs", "C", "C"], [...N.sin, ...SIN, "D", "D"], [...N.cos, ...COS, "E", "E"], [...N.tan, ...TAN, "F", "F"]] },
+        { lop: "ham", x: [15.6, 29.4, 43.2, 57, 70.8, 84.6], y: 13, w: 12.4, h: 1.5, p: [["RCL", "Gọi số nhớ", ">rcl", "STO", ">sto"], ["ENG", "Lũy thừa của nghìn", ">eng", "←", ">engl", "<i>i</i>", "i"], [...N.mo, "%", "%"], [...N.dong, ";", ";", "X", "x"], ["S⇔D", "Đổi phân số và thập phân", ">sd", "a b/c", ">hon", "Y", "y"], ["M+", "Cộng vào số nhớ M", ">mcong", "M−", ">mtru", "M", "M"]] },
         { lop: "so", x: [17.3, 33.6, 50, 66.4, 82.7], y: 15.9, w: 14.6, h: 2.1, p: [[...s1(7), "CONST", ">m:hangso"], [...s1(8), "CONV", ">m:doi"], [...s1(9), "CLR", ">m:xoa"], ["DEL", "Xóa kí tự", ">del", "INS", ">ins", , , , "xoa"], ["AC", "Xóa hết dòng", ">ac", "OFF", ">off", , , , "xoa"]] },
-        { lop: "so", x: [17.3, 33.6, 50, 66.4, 82.7], y: 18.75, w: 14.6, h: 2.1, p: [[...s1(4), "MATRIX", ">u:matran"], [...s1(5), "VECTOR", ">u:vt"], [...s1(6), "DIST", ">u:pp"], [...N.nhan, "nPr", "P", "GCD", "gcd("], [...N.chia, "nCr", "C", "LCM", "lcm("]] },
-        { lop: "so", x: [17.3, 33.6, 50, 66.4, 82.7], y: 21.6, w: 14.6, h: 2.1, p: [[...s1(1), "STAT", ">ketqua"], [...s1(2), "CMPLX", ">cplx"], [...s1(3), "BASE", ">u:he"], [...N.cong, "Pol", "pol(", "Int", "int("], [...N.tru, "Rec", "rec(", "Intg", "intg("]] },
-        { lop: "so", x: [17.3, 33.6, 50, 66.4, 82.7], y: 24.45, w: 14.6, h: 2.1, p: [[...s1(0), "Rnd", "rnd("], ["•", "Dấu phẩy thập phân", ",", "Ran#", "ran", "RanInt", "ranint("], [...N.m10, "π", "pi", "<i>e</i>", "e"], [...N.ans, "DRG", ">m:goc", "PreAns", "Truoc"], N.bang] },
-        { lop: "mui", x: [50], y: 3, w: 9.6, h: 1.9, p: [LEN] }, { lop: "mui", x: [41.3, 51, 60.7], y: 6, w: 9, h: 1.7, p: [TRAI, XUONG, PHAI] },
+        { lop: "so", x: [17.3, 33.6, 50, 66.4, 82.7], y: 18.85, w: 14.6, h: 2.1, p: [[...s1(4), "MATRIX", ">u:matran"], [...s1(5), "VECTOR", ">u:vt"], [...s1(6), "DIST", ">u:pp"], [...N.nhan, "nPr", "P", "GCD", "gcd("], [...N.chia, "nCr", "C", "LCM", "lcm("]] },
+        { lop: "so", x: [17.3, 33.6, 50, 66.4, 82.7], y: 21.8, w: 14.6, h: 2.1, p: [[...s1(1), "STAT", ">ketqua"], [...s1(2), "CMPLX", ">cplx"], [...s1(3), "BASE", ">u:he"], [...N.cong, "Pol", "pol(", "Int", "int("], [...N.tru, "Rec", "rec(", "Intg", "intg("]] },
+        { lop: "so", x: [17.3, 33.6, 50, 66.4, 82.7], y: 24.75, w: 14.6, h: 2.1, p: [[...s1(0), "Rnd", "rnd("], ["•", "Dấu phẩy thập phân", ",", "Ran#", "ran", "RanInt", "ranint("], [...N.m10, "π", "pi", "<i>e</i>", "e"], [...N.ans, "DRG", ">m:goc", "PreAns", "Truoc"], N.bang] },
+        { lop: "mui", x: [50.1], y: 2.55, w: 9, h: 1.7, p: [LEN] }, { lop: "mui", x: [40.6, 50.1, 59.6], y: 5.35, w: 8.6, h: 1.7, p: [TRAI, XUONG, PHAI] },
       ],
     },
     580: {
-      ten: "HL-580", cao: 28.1, nen: 15.45,
+      ten: "HL-68", cao: 28.1, nen: 15.1,
       bo: [
-        { lop: "tron", x: [12, 25.4, 74.6, 88], y: 3.15, w: 9.3, h: 1.86, p: nho4("Chọn chế độ", "MENU") },
-        { lop: "ham", x: [12.3, 27.3, 72.7, 87.7], y: 6.65, w: 12.8, h: 1.42, p: [["OPTN", "Chức năng khác", ">m:optn"], ["CALC", "Tính theo giá trị của chữ", ">calc", "SOLVE", ">solve", "=", "="], [...N.tp, "<i>d</i>/<i>dx</i>", "#dh"], ["<i>x</i>", "Biến x", "x", "Σ", "#tong", "Π", "#tich"]] },
-        { lop: "ham", x: [12.3, 27.3, 42.4, 57.6, 72.7, 87.7], y: 9.1, w: 12.8, h: 1.42, p: [[...N.ps, hon_, "#hon", "÷R", "rem"], [...N.can, "∛", "#can3"], [...N.bp, "<i>x</i>³", "cu"], [...N.mu, ob("<sup>#</sup>√"), "#cana"], [...N.lg, ob("10<sup>#</sup>"), "#10mu"], N.ln] },
-        { lop: "ham", x: [12.3, 27.3, 42.4, 57.6, 72.7, 87.7], y: 11.55, w: 12.8, h: 1.42, p: [[...N.am, "log", "log(", "A", "A"], [...N.dms, "FACT", ">fact", "B", "B"], [...N.nd, "<i>x</i>!", "!", "C", "C"], [...N.sin, ...SIN, "D", "D"], [...N.cos, ...COS, "E", "E"], [...N.tan, ...TAN, "F", "F"]] },
-        { lop: "ham", x: [12.3, 27.3, 42.4, 57.6, 72.7, 87.7], y: 14, w: 12.8, h: 1.42, p: [["STO", "Lưu vào số nhớ", ">sto", "RECALL", ">m:bien"], ["ENG", "Lũy thừa của nghìn", ">eng", "∠ ←", ">engl", "<i>i</i>", "i"], [...N.mo, "Abs", "#abs", "<i>x</i>", "x"], [...N.dong, ";", ";", "<i>y</i>", "y"], ["S⇔D", "Đổi phân số và thập phân", ">sd", PS("a", "b") + "⇔", ">hon", "<i>z</i>", "z"], ["M+", "Cộng vào số nhớ M", ">mcong", "M−", ">mtru", "M", "M"]] },
+        { lop: "tron", x: [12.3, 27.3, 72.7, 87.7], y: 2.6, w: 12.8, h: 1.7, p: nho4("Chọn chế độ", "MENU") },
+        { lop: "ham", x: [12.3, 27.3, 72.7, 87.7], y: 5.85, w: 12.8, h: 1.42, p: [["OPTN", "Chức năng khác", ">m:optn"], ["CALC", "Tính theo giá trị của chữ", ">calc", "SOLVE", ">solve", "=", "="], [...N.tp, "<i>d</i>/<i>dx</i>", "#dh"], ["<i>x</i>", "Biến x", "x", "Σ", "#tong", "Π", "#tich"]] },
+        { lop: "ham", x: [12.3, 27.3, 42.4, 57.6, 72.7, 87.7], y: 8.7, w: 12.8, h: 1.42, p: [[...N.ps, hon_, "#hon", "÷R", "rem"], [...N.can, "<sup>3</sup>√", "#can3"], [...N.bp, "<i>x</i>³", "cu"], [...N.mu, ob("<sup>#</sup>√"), "#cana"], [...N.lg, ob("10<sup>#</sup>"), "#10mu"], N.ln] },
+        { lop: "ham", x: [12.3, 27.3, 42.4, 57.6, 72.7, 87.7], y: 11.35, w: 12.8, h: 1.42, p: [[...N.am, "log", "log(", "A", "A"], [...N.dms, "FACT", ">fact", "B", "B"], [...N.nd, "<i>x</i>!", "!", "C", "C"], [...N.sin, ...SIN, "D", "D"], [...N.cos, ...COS, "E", "E"], [...N.tan, ...TAN, "F", "F"]] },
+        { lop: "ham", x: [12.3, 27.3, 42.4, 57.6, 72.7, 87.7], y: 14, w: 12.8, h: 1.42, p: [["STO", "Lưu vào số nhớ", ">sto", "RECALL", ">m:bien"], ["ENG", "Lũy thừa của nghìn", ">eng", "∠ ←", ">engl", "<i>i</i>", "i"], [...N.mo, "Abs", "#abs", "<i>x</i>", "x"], [...N.dong, ";", ";", "<i>y</i>", "y"], ["S⇔D", "Đổi phân số và thập phân", ">sd", "a b/c", ">hon", "<i>z</i>", "z"], ["M+", "Cộng vào số nhớ M", ">mcong", "M−", ">mtru", "M", "M"]] },
         { lop: "so", x: [13.5, 31.8, 50, 68.2, 86.5], y: 17.05, w: 15.6, h: 2.1, p: [[...s1(7), "CONST", ">m:hangso"], [...s1(8), "CONV", ">m:doi"], [...s1(9), "RESET", ">m:xoa"], ["DEL", "Xóa kí tự", ">del", "INS", ">ins", "UNDO", ">undo", , "xoa"], ["AC", "Xóa hết dòng", ">ac", "OFF", ">off", , , , "xoa"]] },
         { lop: "so", x: [13.5, 31.8, 50, 68.2, 86.5], y: 20.05, w: 15.6, h: 2.1, p: [s1(4), s1(5), s1(6), [...N.nhan, "nPr", "P", "GCD", "gcd("], [...N.chia, "nCr", "C", "LCM", "lcm("]] },
         { lop: "so", x: [13.5, 31.8, 50, 68.2, 86.5], y: 23.05, w: 15.6, h: 2.1, p: [s1(1), s1(2), s1(3), [...N.cong, "Pol", "pol(", "Int", "int("], [...N.tru, "Rec", "rec(", "Intg", "intg("]] },
         { lop: "so", x: [13.5, 31.8, 50, 68.2, 86.5], y: 26.05, w: 15.6, h: 2.1, p: [[...s1(0), "Rnd", "rnd("], ["•", "Dấu phẩy thập phân", ",", "Ran#", "ran", "RanInt", "ranint("], [...N.m10, "π", "pi", "<i>e</i>", "e"], [...N.ans, "%", "%", "PreAns", "Truoc"], [...N.bang, "≈", ">bangtp"]] },
-        { lop: "mui", x: [50], y: 3.15, w: 9.6, h: 1.9, p: [LEN] }, { lop: "mui", x: [39.7, 50, 60.3], y: 6.65, w: 9.6, h: 1.7, p: [TRAI, XUONG, PHAI] },
+        { lop: "mui", x: [50], y: 2.6, w: 9.6, h: 1.7, p: [LEN] }, { lop: "mui", x: [39.7, 50, 60.3], y: 5.85, w: 9.6, h: 1.7, p: [TRAI, XUONG, PHAI] },
       ],
     },
     880: {
-      ten: "HL-880", cao: 28, nen: 14.95,
+      ten: "HL-69", cao: 28, nen: 14.6,
       bo: [
-        { lop: "phu", x: [12.3, 27.5, 42.4, 57.3, 72.2, 87.4], y: 2.5, w: 12.6, h: 1.7, p: [["<em></em>", "Bật lại từ đầu", ">on", , , , , "ON"], [ve12("M1.5 6 6 2l4.500 4M3 5.500V10h6V5.500"), "Màn hình chọn ứng dụng", ">m:ung", , , , , "HOME"], [ve12("M1 3h10M1 6h10M1 9h10M4 1.800v2.400M8 4.800v2.400M5 7.800v2.400"), "Cài đặt", ">m:caidat", , , , , "SETTINGS"], [ve12("M4.500 1.500 2 4l2.500 2.500M2 4h5a3 3 0 0 1 0 6H3"), "Quay lại", ">lui", , , , , "BACK"], [ve12("M3 5.500l3-3 3 3M3 9.500l3-3 3 3"), "Trang trên", ">tranglen"], [ve12("M3 2.500l3 3 3-3M3 6.500l3 3 3-3"), "Trang dưới", ">trangxuong"]] },
-        { lop: "mui", x: [12.3, 27.5, 42.4, 57.3, 79.8], y: 4.95, w: 12.6, h: 1.8, p: [TRAI, LEN, XUONG, PHAI, ["OK", "Đồng ý", ">ok", , , , , , "ok"]] },
-        { lop: "ham", x: [13.2, 31.6, 50, 68.4, 86.8], y: 8, w: 15.8, h: 1.75, p: [["", "Chức năng vàng", ">shift", "SHIFT"], ["⇄<i>x</i>", "Biến nhớ", ">m:bien", , , , , "VARIABLE"], ["<i>f</i>(<i>x</i>)", "Hàm số f và g", ">m:ham", , , , , "FUNCTION"], [ve12("M6 3v7M6 3C4.500 2 3 1.800 1 2v7c2-.2 3.500 0 5 1 1.500-1 3-1.200 5-1V2c-2-.2-3.500 0-5 1"), "Danh mục hàm", ">m:danhmuc", , , , , "CATALOG"], ["•••", "Công cụ", ">m:congcu", , , , , "TOOLS"]] },
-        { lop: "ham", x: [12.3, 27.5, 42.4, 57.3, 72.2, 87.4], y: 10.55, w: 12.6, h: 1.6, p: [["<i>x</i>", "Biến x", "x"], [...N.ps, hon_, "#hon"], [...N.can, ob("<sup>#</sup>√"), "#cana"], [ob("#<sup>#</sup>"), "Lũy thừa", "#mu", ob("#⁻¹"), "inv"], [ob("#²"), "Bình phương", "sq", "log", "log("], [...N.lg, "ln", "ln("]] },
-        { lop: "ham", x: [12.3, 27.5, 42.4, 57.3, 72.2, 87.4], y: 13.05, w: 12.6, h: 1.6, p: [[...N.ans, "PreAns", "Truoc"], [...N.sin, ...SIN], [...N.cos, ...COS], [...N.tan, ...TAN], [...N.mo, "=", "="], [...N.dong, ";", ";"]] },
+        { lop: "phu", x: [12.3, 27.5, 42.4, 57.3, 72.2, 87.4], y: 2.2, w: 12.6, h: 1.7, p: [ON_, [ve12("M1.5 6 6 2l4.500 4M3 5.500V10h6V5.500"), "Màn hình chọn ứng dụng", ">m:ung", , , , , "HOME"], [ve12("M1 3h10M1 6h10M1 9h10M4 1.800v2.400M8 4.800v2.400M5 7.800v2.400"), "Cài đặt", ">m:caidat", , , , , "SETTINGS"], [ve12("M4.500 1.500 2 4l2.500 2.500M2 4h5a3 3 0 0 1 0 6H3"), "Quay lại", ">lui", , , , , "BACK"], [ve12("M3 5.500l3-3 3 3M3 9.500l3-3 3 3"), "Trang trên", ">tranglen"], [ve12("M3 2.500l3 3 3-3M3 6.500l3 3 3-3"), "Trang dưới", ">trangxuong"]] },
+        { lop: "mui", x: [12.3, 27.5, 42.4, 57.3, 79.8], y: 4.45, w: 12.6, h: 1.8, p: [TRAI, LEN, XUONG, PHAI, ["OK", "Đồng ý", ">ok", , , , , , "ok"]] },
+        { lop: "ham", x: [13.2, 31.6, 50, 68.4, 86.8], y: 7.5, w: 15.8, h: 1.75, p: [SHIFT_, ["⇄<i>x</i>", "Biến nhớ", ">m:bien", , , , , "VARIABLE"], ["<i>f</i>(<i>x</i>)", "Hàm số f và g", ">m:ham", , , , , "FUNCTION"], [ve12("M6 3v7M6 3C4.500 2 3 1.800 1 2v7c2-.2 3.500 0 5 1 1.500-1 3-1.200 5-1V2c-2-.2-3.500 0-5 1"), "Danh mục hàm", ">m:danhmuc", , , , , "CATALOG"], ["•••", "Công cụ", ">m:congcu", , , , , "TOOLS"]] },
+        { lop: "ham", x: [12.3, 27.5, 42.4, 57.3, 72.2, 87.4], y: 10.3, w: 12.6, h: 1.6, p: [["<i>x</i>", "Biến x", "x"], [...N.ps, hon_, "#hon"], [...N.can, ob("<sup>#</sup>√"), "#cana"], [ob("#<sup>#</sup>"), "Lũy thừa", "#mu", ob("#⁻¹"), "inv"], [ob("#²"), "Bình phương", "sq", "log", "log("], [...N.lg, "ln", "ln("]] },
+        { lop: "ham", x: [12.3, 27.5, 42.4, 57.3, 72.2, 87.4], y: 12.95, w: 12.6, h: 1.6, p: [[...N.ans, "PreAns", "Truoc"], [...N.sin, ...SIN], [...N.cos, ...COS], [...N.tan, ...TAN], [...N.mo, "=", "="], [...N.dong, ";", ";"]] },
         { lop: "so", x: [13.2, 31.6, 50, 68.4, 86.8], y: 16.6, w: 15.8, h: 2.15, p: [[...s1(7), "π", "pi"], [...s1(8), "<i>e</i>", "e"], [...s1(9), "<i>i</i>", "i"], ["<svg viewBox='0 0 16 12' aria-hidden='true'><path d='M5 1.500h9.500v9H5L1 6zM7.500 4l4 4M11.500 4l-4 4'/></svg>", "Xóa kí tự", ">del", "INS", ">ins", , , , "xoa"], ["AC", "Xóa hết dòng", ">ac", "OFF", ">off", , , , "xoa"]] },
         { lop: "so", x: [13.2, 31.6, 50, 68.4, 86.8], y: 19.65, w: 15.8, h: 2.15, p: [[...s1(4), "A", "A"], [...s1(5), "B", "B"], [...s1(6), "C", "C"], N.nhan, N.chia] },
         { lop: "so", x: [13.2, 31.6, 50, 68.4, 86.8], y: 22.7, w: 15.8, h: 2.15, p: [[...s1(1), "D", "D"], [...s1(2), "E", "E"], [...s1(3), "F", "F"], [...N.cong, "°′″", "do"], [...N.tru, "(−)", "neg"]] },
@@ -12836,10 +12839,11 @@ document.addEventListener("focusout", (e) => { const o = e.target.closest?.(".ch
 $("#cong-cu").addEventListener("click", (e) => { if (e.target.closest(".luoi-mon a")) dongBang(true); });
 /* Nghe ở cả trang vì Safari bỏ tiêu điểm khi bấm một nút trong bảng */
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $(".chon.mo")) { dongBang(true); e.preventDefault(); } });
-/** Ba hình máy nhỏ trong bảng Công cụ; máy đang mở được đánh dấu. */
+/** Ba hình máy nhỏ trong bảng Công cụ; máy đang mở được đánh dấu. Khóa 570, 580, 880 chỉ dùng bên trong, tên hiện ra là 67, 68, 69. */
+const TEN_MAY = { 570: 67, 580: 68, 880: 69 };
 function datMay() {
   const mo = +MayTinh.dangMo();
-  $("#o-may").innerHTML = [570, 580, 880].map((k) => `<button data-lam="may" data-v="${k}" aria-pressed="${mo === k}" aria-label="${mo === k ? "Tắt" : "Bật"} máy tính ${k}"><svg class="hinh-may" viewBox="0 0 30 44" aria-hidden="true"><rect class="than" x="1" y="1" width="28" height="42" rx="${k === 880 ? 5 : 3}"/><rect class="man" x="4.500" y="4.500" width="21" height="10" rx="1"/>${[19, 25, 31, 37].map((y) => [6, 12, 18, 24].map((x) => k === 880 ? `<circle cx="${x}" cy="${y + .5}" r="1.900"/>` : `<rect x="${x - 2}" y="${y - 1}" width="4" height="${k === 570 ? 2.6 : 3.4}" rx=".8"/>`).join("")).join("")}</svg><b>${k}</b><small>${mo === k ? "Đang bật" : "Bật"}</small></button>`).join("");
+  $("#o-may").innerHTML = [570, 580, 880].map((k) => `<button data-lam="may" data-v="${k}" aria-pressed="${mo === k}" aria-label="${mo === k ? "Tắt" : "Bật"} máy tính ${TEN_MAY[k]}"><svg class="hinh-may" viewBox="0 0 30 44" aria-hidden="true"><rect class="than" x="1" y="1" width="28" height="42" rx="${k === 880 ? 5 : 3}"/><rect class="man" x="4.500" y="4.500" width="21" height="10" rx="1"/>${[19, 25, 31, 37].map((y) => [6, 12, 18, 24].map((x) => k === 880 ? `<circle cx="${x}" cy="${y + .5}" r="1.900"/>` : `<rect x="${x - 2}" y="${y - 1}" width="4" height="${k === 570 ? 2.6 : 3.4}" rx=".8"/>`).join("")).join("")}</svg><b>${TEN_MAY[k]}</b><small>${mo === k ? "Đang bật" : "Bật"}</small></button>`).join("");
 }
 /** Đường đi từ Menu tới chỗ đang đứng, bấm vào chặng nào thì quay về chặng đó. Màn hẹp chỉ hiện một lối về chỗ liền trước. */
 function veDuongDan(lop, mon, cuoi, trongBai) {
