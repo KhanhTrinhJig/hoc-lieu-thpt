@@ -844,9 +844,8 @@ body.dang-thi .loi-ve { display: none; }
 .cu-hang button[aria-pressed="true"] { border-color: var(--chu); box-shadow: inset 0 0 0 1px var(--chu); }
 .cu-hang small { font-size: .85rem; }
 .cu-hang [aria-pressed="true"] small { color: var(--chu); font-weight: 700; }
-.hinh-may { height: 4.4rem; margin-bottom: .2rem; fill: #cfd6de; }
-.hinh-may .than { fill: #262c35; stroke: var(--vien); stroke-width: 1; }
-.hinh-may .man { fill: #d6e3d2; }
+.hinh-may { height: 4.4rem; margin-bottom: .2rem; fill: none; stroke: currentColor; stroke-width: 1; }
+.hinh-may .man { fill: color-mix(in srgb, currentColor 14%, transparent); stroke: none; } .hinh-may .nhan { fill: currentColor; stroke: none; } .hinh-may .ke { opacity: .5; }
 .xem-nen { display: grid; place-items: center; width: 3.4rem; height: 2.5rem; margin-bottom: .2rem; border-radius: .45rem; background: linear-gradient(135deg, var(--giay) 50%, var(--phu) 50%); color: var(--chu); border: 1px solid var(--vien); font-size: 1.15rem; font-weight: 700; }
 /* Lưới chọn môn và lớp: cột là môn, hàng là lớp */
 .luoi-mon { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
@@ -877,10 +876,11 @@ body.dang-thi .loi-ve { display: none; }
 /* ================= Máy tính cầm tay nổi trên trang =================
    Cả máy tính theo em của chính nó, nên chỉ cần đổi font-size là máy to nhỏ theo màn hình. Màu máy không đổi theo màu nền trang. */
 .mt { --h: 44; position: fixed; z-index: 15; width: 20em; font-size: min(16px, calc((100vh - 16px) / var(--h))); font-size: min(16px, calc((100dvh - 16px) / var(--h))); line-height: 1.25; }
-/* Mỗi kiểu một bộ màu: vỏ, khay số, phím chức năng, phím số, phím nhấn */
-.mt[data-kieu="570"] { --h: 42.6; --vang: #765600; --do-may: #a92a3c; --trang: #2b3138; --vo: #dfe3e7; --khay: #cdd3d9; --p-ham: #f4f6f8; --p-so: #ffffff; --p-chu: #1b2026; --bong: #a9b1ba; --nhan: #2c5c9e; --nhan-chu: #ffffff; --p-xoa: #f2c9bd; --p-xoa-chu: #55180a; --lcd: #e3ebdb; --muc-lcd: #131a44; }
-.mt[data-kieu="580"] { --h: 43.4; --vang: #f0cf6b; --do-may: #f79cab; --trang: #eef3f1; --vo: #33403e; --khay: #273230; --p-ham: #4b5b58; --p-so: #e6edea; --p-chu: #16201e; --bong: #18201f; --nhan: #86dcb0; --nhan-chu: #0f2a1d; --p-xoa: #e39a80; --p-xoa-chu: #33110a; --lcd: #e9f1eb; --muc-lcd: #060808; }
-.mt[data-kieu="880"] { --h: 43.3; --vang: #ecc979; --do-may: #f79cab; --trang: #f1eef6; --vo: #39334a; --khay: #2c2739; --p-ham: #524a68; --p-so: #6a6183; --p-chu: #ffffff; --bong: #1c1827; --nhan: #cdb8fa; --nhan-chu: #241743; --p-xoa: #e0a0a8; --p-xoa-chu: #3a0f16; --lcd: #ecebf0; --muc-lcd: #0b0812; }
+/* Mỗi kiểu một bộ màu: nền phím hàm, nền phím số, chữ, nét kẻ, mũi tên, phím xóa, phím tính, nhãn SHIFT và ALPHA, màn hình */
+.mt { --h: 36.5; --xanh: #0b6e69; --tim: #8b3a9c; --tren-mau: #fff; }
+.mt[data-kieu="570"] { --nen-ham: #fbfaf7; --nen-so: #f1efe9; --muc: #22201b; --nhe: #5f5a50; --net: #dedad0; --vien-may: #b9b3a5; --nen-mui: #e4e0d5; --p-xoa: #f3dcd0; --p-xoa-chu: #7a2b12; --nhan: #22201b; --nhan-chu: #fff; --lcd: #eef0e4; --muc-lcd: #131a44; }
+.mt[data-kieu="580"] { --nen-ham: #e6eae6; --nen-so: #d6ddd7; --muc: #18231d; --nhe: #47544c; --net: #bfc9c1; --vien-may: #94a197; --nen-mui: #c9d3cb; --p-xoa: #efcfc2; --p-xoa-chu: #6f230d; --nhan: #1f5b41; --nhan-chu: #fff; --xanh: #075a56; --tim: #7c2e8d; --lcd: #f0f4ee; --muc-lcd: #060808; }
+.mt[data-kieu="880"] { --nen-ham: #2a2b2e; --nen-so: #1f2022; --muc: #f3f2ef; --nhe: #c9c7c1; --net: #3f4145; --vien-may: #5b5d63; --nen-mui: #37393d; --p-xoa: #5a342b; --p-xoa-chu: #ffd9cc; --nhan: #f0b45c; --nhan-chu: #2a1a02; --xanh: #6fd6cb; --tim: #dca4ea; --tren-mau: #06302c; --lcd: #eeeeea; --muc-lcd: #0b0812; }
 .mt button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .mt :focus-visible { outline: 3px solid #e2a100; outline-offset: 1px; }
 
@@ -894,22 +894,19 @@ body.dang-thi .loi-ve { display: none; }
 .mt-gon [data-mt="gon"] .ic { transform: rotate(180deg); }
 .mt-gon > .mt-than { display: none; }
 
-/* Vỏ máy: một tấm phẳng, góc bo đều, không bắt chước vỏ của hãng nào */
-.mt-than { border-radius: 1em; background: var(--vo); box-shadow: 0 0 0 1px rgb(0 0 0 / .28), 0 .5em 1em rgb(0 0 0 / .24), 0 1.4em 3em rgb(0 0 0 / .3); }
-.mt-mat { position: relative; overflow: hidden; border-radius: inherit; }
-.mt-hieu { display: flex; align-items: center; gap: .5em; height: 1.9em; padding: 0 1em; color: var(--trang); font-size: .95em; font-weight: 700; cursor: move; touch-action: none; user-select: none; -webkit-user-select: none; }
-.mt-hieu::before { content: ""; width: .95em; height: .8em; background: linear-gradient(90deg, #6fa8f2 30%, transparent 30% 35%, #b79cf0 35% 65%, transparent 65% 70%, #62cf95 70%); }
+/* Một tấm phẳng: màn hình tràn hết bề ngang, phím là các ô liền nhau. Thiết kế riêng của app, không theo vỏ của hãng nào */
+.mt-than { border-radius: .9em; background: var(--nen-ham); box-shadow: 0 0 0 1px var(--vien-may), 0 .5em 1.6em rgb(0 0 0 / .2); }
+.mt-mat { overflow: hidden; border-radius: inherit; }
 
 /* Ô kính và màn hình chấm điểm */
-.mt-kinh { margin: 0 .6em; }
-.mt-man { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--lcd); color: var(--muc-lcd); border-radius: .4em; box-shadow: 0 0 0 1px rgb(0 0 0 / .45); font-size: 1.3em; line-height: 1; white-space: nowrap; }
+.mt-man { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--lcd); color: var(--muc-lcd); border-bottom: 1px solid var(--vien-may); font-size: 1.3em; line-height: 1; white-space: nowrap; }
 .mt-man, .mt-man * { font-family: var(--chu-man), "Vo Toan", "Vo Chu", sans-serif; font-style: normal; font-weight: 400; letter-spacing: 0; }
 .mt:is([data-kieu="580"], [data-kieu="880"]) .mt-man { -webkit-text-stroke: .03em; }
 .mt[data-kieu="570"] .mt-man .mt-ps > span:last-child { padding-top: .14em; }
-.mt-man :focus-visible { outline-offset: -2px; }
-.mt[data-kieu="570"] .mt-man { --chu-man: "May 570"; font-size: 1.3em; height: 5.6em; padding: .25em .45em .2em; }
-.mt[data-kieu="580"] .mt-man { --chu-man: "May 580"; font-size: 1.34em; height: 5.45em; padding: .15em .45em .1em; }
-.mt[data-kieu="880"] .mt-man { --chu-man: "May 880", "May 880 T"; font-size: 1.44em; height: 5.35em; padding: .12em .45em .1em; }
+.mt-man :focus-visible { outline-offset: -2px; } .mt[data-kieu="570"] .mt-man > .mt-bt { padding-top: .16em; }
+.mt[data-kieu="570"] .mt-man { --chu-man: "May 570"; font-size: 1.3em; height: 5.6em; padding: .25em .7em .2em; }
+.mt[data-kieu="580"] .mt-man { --chu-man: "May 580"; font-size: 1.34em; height: 5.45em; padding: .15em .7em .1em; }
+.mt[data-kieu="880"] .mt-man { --chu-man: "May 880", "May 880 T"; font-size: 1.44em; height: 5.35em; padding: .12em .7em .1em; }
 .mt[data-kieu="580"] .mt-man.mt-viet { --chu-man: "May 880", "May 880 T"; }
 .mt-bth { flex: 1; min-height: 0; display: grid; grid-template: repeat(7, minmax(0, 1fr)) 2px repeat(2, minmax(0, 1fr)) / repeat(18, minmax(0, 1fr)); gap: 1px; }
 .mt-bth button { min-height: 0; box-shadow: inset 0 0 0 1px currentColor; cursor: pointer; } .mt-man .mt-bth .mt-dang { box-shadow: 0 0 0 1px var(--muc-lcd); }
@@ -973,39 +970,35 @@ body.dang-thi .loi-ve { display: none; }
 .mt-gh { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1; margin-right: .1em; } .mt-gh > span { font-size: .66em; } .mt-gh > .mt-dau { font-size: 1.1em; line-height: .95; }
 .mt-td { border-inline: .08em solid currentColor; padding: 0 .12em; margin: 0 .06em; }
 
-/* Phím: chỗ đứng và cỡ phím ghi trong MAY ở maytinh.js, ở đây chỉ có hình và màu */
-.mt-phim { position: relative; }
-.mt .mt-p { position: absolute; transform: translate(-50%, -50%); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.mt .mt-p::before { content: ""; position: absolute; inset: -.95em -.18em -.08em; }
-.mt-tren { position: absolute; left: 50%; bottom: calc(100% + .1em); transform: translateX(-50%); display: flex; gap: .28em; align-items: flex-end; justify-content: center; white-space: nowrap; line-height: 1; pointer-events: none; }
-.mt-tren > span { font-size: .68em; font-weight: 600; } .mt-tren :is(sup, sub) { font-size: .86em; line-height: 0; } .mt-tren svg { display: block; width: 1.65em; height: 1.32em; fill: none; stroke: currentColor; stroke-width: 1.5; } .mt-tren i, .mt-nut i { font-family: "Vo Toan", serif; }
-.mt-vang { color: var(--vang); } .mt-do { color: var(--do-may); } .mt-trang { color: var(--trang); }
-.mt-nut { position: relative; display: grid; place-items: center; width: 100%; height: 100%; line-height: 1; white-space: nowrap; }
+/* Phím: thứ tự ghi trong MAY ở maytinh.js; lưới 30 cột, năm hàng hàm thấp hơn bốn hàng số. Nhãn phụ nằm trong ô */
+.mt-phim { display: grid; grid-template: repeat(5, 2.6em) repeat(4, 2.95em) / repeat(30, minmax(0, 1fr)); gap: 1px; background: var(--net); }
+.mt-phim[hidden] { display: none; }
+.mt .mt-p { position: relative; min-width: 0; background: var(--nen-ham); color: var(--muc); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.mt .mt-p:focus-visible { outline-offset: -3px; }
+.mt-tren { position: absolute; inset: .27em .36em auto; display: flex; gap: .2em; align-items: flex-end; justify-content: space-between; white-space: nowrap; line-height: 1; pointer-events: none; }
+.mt-tren > span { font-size: .62em; font-weight: 600; } .mt-tren :is(sup, sub) { font-size: .86em; line-height: 0; } .mt-tren svg { display: block; width: 1.5em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.5; } .mt-tren i, .mt-nut i { font-family: "Vo Toan", serif; }
+.mt-xanh { color: var(--xanh); } .mt-tim { color: var(--tim); } .mt-trang { margin: 0 auto; color: var(--nhe); letter-spacing: -.01em; }
+.mt-nut { display: grid; place-items: center; width: 100%; height: 100%; font-size: 1.02em; line-height: 1; white-space: nowrap; }
+.mt-tren + .mt-nut { padding-top: .86em; }
 .mt-nut .mt-ps { font-size: .62em; } .mt-nut :is(sup, sub) { font-size: .68em; line-height: 0; }
 .mt-nut .mt-can > svg { display: inline-block; }
 .mt-nut svg:not(.mt-can > svg) { display: block; width: 1.25em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .mt-ob { display: inline-block; width: .5em; height: .62em; border: .09em solid currentColor; } .mt-nut .mt-ps .mt-ob { background: currentColor; }
 .mt-dau-pt > span { font-size: 1.3em; font-weight: 700; line-height: .7; }
-.mt-p:hover .mt-nut { filter: brightness(1.12); }
-.mt-p:active .mt-nut { transform: translateY(.1em); box-shadow: none; filter: brightness(.86); }
-.mt-s .mt-do, .mt-a .mt-vang { opacity: .35; }
-/* Phím phẳng, góc bo; màu theo việc: chức năng, số, xóa, tính */
-.mt-nen { position: absolute; inset: auto 0 0; background: var(--khay); }
-.mt-nut { border-radius: .42em; background: var(--p-ham); color: var(--p-chu); box-shadow: 0 .11em 0 var(--bong); font-size: .98em; }
-.mt:is([data-kieu="580"], [data-kieu="880"]) :is(.mt-kham, .mt-ktron, .mt-kmui, .mt-kphu) .mt-nut { color: #fff; }
-.mt-kso .mt-nut { background: var(--p-so); font-size: 1.3em; font-weight: 700; border-radius: .38em; }
-.mt-kmui .mt-nut { background: none; box-shadow: inset 0 0 0 .1em var(--trang); color: var(--trang) !important; }
-.mt-ok .mt-nut { background: var(--trang); color: var(--vo) !important; font-weight: 700; }
-.mt-xoa .mt-nut { background: var(--p-xoa); color: var(--p-xoa-chu); font-size: 1.08em; }
-.mt .mt-nhan .mt-nut { background: var(--nhan); color: var(--nhan-chu); }
-.mt .mt-nvang .mt-nut { background: #e8bf4a; color: #2b1e00 !important; } .mt .mt-ndo .mt-nut { background: #ec7d8d; color: #3a0710 !important; }
-.mt .mt-chuphim .mt-nut { font-size: .68em; font-weight: 700; border-radius: .6em; box-shadow: 0 .16em 0 var(--bong); } .mt[data-kieu="880"] .mt-kham.mt-chuphim .mt-nut { font-size: .8em; border-radius: .5em; }
-.mt[data-kieu="880"] .mt-nho .mt-nut { font-size: .68em; } .mt[data-kieu="880"] .mt-nhan .mt-nut { font-size: 1.02em; }
-/* SHIFT và ALPHA đang bật */
-.mt-s .mt-p[aria-label="Chức năng vàng"] .mt-nut { outline: .18em solid #f0c23c; outline-offset: .1em; } .mt-a .mt-p[aria-label="Chữ đỏ"] .mt-nut { outline: .18em solid #ec5f76; outline-offset: .1em; }
+/* Màu theo việc: số, mũi tên, xóa, tính, hai phím phụ */
+.mt .mt-kso { background: var(--nen-so); } .mt-kso .mt-nut { font-size: 1.32em; font-weight: 600; } .mt-kso .mt-tren + .mt-nut { padding-top: .56em; }
+.mt .mt-mui { background: var(--nen-mui); } .mt-ok .mt-nut { font-weight: 700; }
+.mt .mt-xoa { background: var(--p-xoa); color: var(--p-xoa-chu); }
+.mt .mt-nhan { background: var(--nhan); color: var(--nhan-chu); } .mt-nhan .mt-xanh { color: inherit; }
+.mt .mt-shift { background: var(--xanh); color: var(--tren-mau); } .mt .mt-alpha { background: var(--tim); color: var(--tren-mau); }
+.mt .mt-chuphim .mt-nut { font-size: .74em; font-weight: 700; } .mt .mt-nho .mt-nut { font-size: .7em; }
+.mt .mt-p:hover { background-image: linear-gradient(rgb(127 127 127 / .16) 0 0); } .mt .mt-p:active { background-image: linear-gradient(rgb(127 127 127 / .38) 0 0); }
+/* SHIFT và ALPHA đang bật: viền trong ô, nhãn của phím kia mờ đi */
+.mt-s .mt-shift, .mt-a .mt-alpha { box-shadow: inset 0 0 0 .2em var(--muc), inset 0 0 0 .32em var(--nen-ham); }
+.mt-s .mt-tim, .mt-a .mt-xanh { opacity: .35; }
 
 /* Lịch sử: thay chỗ bàn phím */
-.mt-ls { height: 27.3em; margin: .5em .7em 0; padding: .6em; display: flex; flex-direction: column; gap: .5em; border-radius: .8em; background: var(--giay); color: var(--chu); }
+.mt-ls { height: calc(24.8em + 8px); padding: .7em; display: flex; flex-direction: column; gap: .5em; background: var(--giay); color: var(--chu); }
 .mt-dsls { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .mt-dsls h3 { margin: .7em 0 .25em; font-size: .88em; font-weight: 400; color: var(--nhat); }
 .mt-dsls h3:first-child { margin-top: 0; }
@@ -1025,8 +1018,8 @@ body.dang-thi .loi-ve { display: none; }
 }
 /* Điện thoại: máy nằm sát đáy, trang dài thêm đúng bằng chiều cao máy để cuộn hết được nội dung */
 @media (max-width: 40rem) {
-  .mt { left: 0; right: 0; bottom: max(4px, env(safe-area-inset-bottom)); margin-inline: auto; font-size: min(4.8vw, 1.9vh); font-size: min(4.8vw, 1.9dvh); }
-  :is(.mt-dau-may, .mt-hieu) { cursor: default; touch-action: auto; }
+  .mt { left: 0; right: 0; bottom: max(4px, env(safe-area-inset-bottom)); margin-inline: auto; font-size: min(4.8vw, 2.2vh); font-size: min(4.8vw, 2.2dvh); }
+  .mt-dau-may { cursor: default; touch-action: auto; }
   .co-may body { padding-bottom: var(--cao-may, 0); }
 }
 @media print { .mt { display: none; } }
@@ -1065,7 +1058,6 @@ body.dang-thi .loi-ve { display: none; }
     <button type="button" data-mt="dong" aria-label="Tắt máy tính" title="Tắt máy tính"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></svg></button>
   </div>
   <div class="mt-than"><div class="mt-mat">
-    <div class="mt-hieu" aria-hidden="true"><span class="mt-ten"></span></div>
     <div class="mt-kinh"><div class="mt-man" tabindex="0" role="group" aria-label="Màn hình máy tính, gõ được bằng bàn phím"></div></div>
     <div class="mt-phim"></div>
     <div class="mt-ls" hidden></div>
@@ -11902,7 +11894,7 @@ const MayTinh = (() => {
   }
 
   /* ---------- Phím của ba kiểu máy ----------
-     Mỗi phím: [nhãn, tên đọc, việc, nhãn vàng, việc vàng, nhãn đỏ, việc đỏ]. Việc: "> lệnh", "# khung", còn lại là kí hiệu chèn vào.
+     Mỗi phím: [nhãn, tên đọc, việc, nhãn xanh, việc xanh, nhãn tím, việc tím]. Việc: "> lệnh", "# khung", còn lại là kí hiệu chèn vào.
      Thứ tự phím theo máy thật để quen tay, còn dáng máy, dáng phím, màu và cụm mũi tên là của riêng app.
      x theo phần trăm bề ngang, y và cỡ phím theo em (máy rộng 20em); nen là mép trên của khay phím số. */
   const O = '<i class="mt-ob"></i>', ob = (x) => x.replaceAll("#", O);
@@ -11917,53 +11909,51 @@ const MayTinh = (() => {
   const ve12 = (d) => `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${d}"/></svg>`;
   const LEN = [ve12("m2 8 4-4 4 4"), "Lên", ">len"], XUONG = [ve12("m2 4 4 4 4-4"), "Xuống", ">xuong"], TRAI = [ve12("M8 2 4 6l4 4"), "Sang trái", ">trai"], PHAI = [ve12("m4 2 4 4-4 4"), "Sang phải", ">phai"];
   /* Bốn phím điều khiển mang tên ngay trên mặt phím, không để phím trống */
-  const SHIFT_ = ["SHIFT", "Chức năng vàng", ">shift", , , , , , "chuphim"], ON_ = ["ON", "Bật lại từ đầu", ">on", , , , , , "chuphim"];
-  const nho4 = (ten, chu) => [SHIFT_, ["ALPHA", "Chữ đỏ", ">alpha", , , , , , "chuphim"], [chu, ten, ">m:ung", "SETUP", ">m:caidat", , , , "chuphim"], ON_];
+  const SHIFT_ = ["SHIFT", "Chức năng xanh", ">shift", , , , , , "chuphim"], ON_ = ["ON", "Bật lại từ đầu", ">on", , , , , , "chuphim"];
+  const dau4 = (ten, chu) => [SHIFT_, ["ALPHA", "Chữ tím", ">alpha", , , , , , "chuphim"], LEN, XUONG, [chu, ten, ">m:ung", "SETUP", ">m:caidat", , , , "chuphim"], ON_];
   /* Hỗn số vẽ thấp để nằm gọn giữa hai hàng phím */
   const hon_ = '<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 4.500h5.500v7H1zM9.500 8H19M11.500 1h5.500v4.500h-5.500zM11.500 10.500h5.500V15h-5.500z"/></svg>';
   const MAY = {
     570: {
-      ten: "HL-67", cao: 27.3, nen: 13.95,
+      ten: "HL-67",
       bo: [
-        { lop: "tron", x: [15.6, 29.4, 70.8, 84.6], y: 2.55, w: 12.4, h: 1.7, p: nho4("Chọn chế độ", "MODE") },
-        { lop: "ham", x: [15.6, 29.4, 70.8, 84.6], y: 5.35, w: 12.4, h: 1.5, p: [["CALC", "Tính theo giá trị của chữ", ">calc", "SOLVE", ">solve", "=", "="], [...N.tp, "<i>d</i>/<i>dx</i>", "#dh"], [...N.nd, "<i>x</i>!", "!"], [...N.lg, "Σ", "#tong", "Π", "#tich"]] },
-        { lop: "ham", x: [15.6, 29.4, 43.2, 57, 70.8, 84.6], y: 8.2, w: 12.4, h: 1.5, p: [[...N.ps, hon_, "#hon", "÷R", "rem"], [...N.can, "<sup>3</sup>√", "#can3"], [...N.bp, "<i>x</i>³", "cu"], [...N.mu, ob("<sup>#</sup>√"), "#cana"], ["log", "Lôgarit thập phân", "log(", ob("10<sup>#</sup>"), "#10mu"], N.ln] },
-        { lop: "ham", x: [15.6, 29.4, 43.2, 57, 70.8, 84.6], y: 10.55, w: 12.4, h: 1.5, p: [[...N.am, "∠", "ang", "A", "A"], [...N.dms, "FACT", ">fact", "B", "B"], ["hyp", "Hàm hypebol", ">m:hyp", "Abs", "#abs", "C", "C"], [...N.sin, ...SIN, "D", "D"], [...N.cos, ...COS, "E", "E"], [...N.tan, ...TAN, "F", "F"]] },
-        { lop: "ham", x: [15.6, 29.4, 43.2, 57, 70.8, 84.6], y: 13, w: 12.4, h: 1.5, p: [["RCL", "Gọi số nhớ", ">rcl", "STO", ">sto"], ["ENG", "Lũy thừa của nghìn", ">eng", "←", ">engl", "<i>i</i>", "i"], [...N.mo, "%", "%"], [...N.dong, ";", ";", "X", "x"], ["S⇔D", "Đổi phân số và thập phân", ">sd", "a b/c", ">hon", "Y", "y"], ["M+", "Cộng vào số nhớ M", ">mcong", "M−", ">mtru", "M", "M"]] },
-        { lop: "so", x: [17.3, 33.6, 50, 66.4, 82.7], y: 15.9, w: 14.6, h: 2.1, p: [[...s1(7), "CONST", ">m:hangso"], [...s1(8), "CONV", ">m:doi"], [...s1(9), "CLR", ">m:xoa"], ["DEL", "Xóa kí tự", ">del", "INS", ">ins", , , , "xoa"], ["AC", "Xóa hết dòng", ">ac", "OFF", ">off", , , , "xoa"]] },
-        { lop: "so", x: [17.3, 33.6, 50, 66.4, 82.7], y: 18.85, w: 14.6, h: 2.1, p: [[...s1(4), "MATRIX", ">u:matran"], [...s1(5), "VECTOR", ">u:vt"], [...s1(6), "DIST", ">u:pp"], [...N.nhan, "nPr", "P", "GCD", "gcd("], [...N.chia, "nCr", "C", "LCM", "lcm("]] },
-        { lop: "so", x: [17.3, 33.6, 50, 66.4, 82.7], y: 21.8, w: 14.6, h: 2.1, p: [[...s1(1), "STAT", ">ketqua"], [...s1(2), "CMPLX", ">cplx"], [...s1(3), "BASE", ">u:he"], [...N.cong, "Pol", "pol(", "Int", "int("], [...N.tru, "Rec", "rec(", "Intg", "intg("]] },
-        { lop: "so", x: [17.3, 33.6, 50, 66.4, 82.7], y: 24.75, w: 14.6, h: 2.1, p: [[...s1(0), "Rnd", "rnd("], ["•", "Dấu phẩy thập phân", ",", "Ran#", "ran", "RanInt", "ranint("], [...N.m10, "π", "pi", "<i>e</i>", "e"], [...N.ans, "DRG", ">m:goc", "PreAns", "Truoc"], N.bang] },
-        { lop: "mui", x: [50.1], y: 2.55, w: 9, h: 1.7, p: [LEN] }, { lop: "mui", x: [40.6, 50.1, 59.6], y: 5.35, w: 8.6, h: 1.7, p: [TRAI, XUONG, PHAI] },
+        { lop: "ham", p: dau4("Chọn chế độ", "MODE") },
+        { lop: "ham", p: [["CALC", "Tính theo giá trị của chữ", ">calc", "SOLVE", ">solve", "=", "="], [...N.tp, "<i>d</i>/<i>dx</i>", "#dh"], TRAI, PHAI, [...N.nd, "<i>x</i>!", "!"], [...N.lg, "Σ", "#tong", "Π", "#tich"]] },
+        { lop: "ham", p: [[...N.ps, hon_, "#hon", "÷R", "rem"], [...N.can, "<sup>3</sup>√", "#can3"], [...N.bp, "<i>x</i>³", "cu"], [...N.mu, ob("<sup>#</sup>√"), "#cana"], ["log", "Lôgarit thập phân", "log(", ob("10<sup>#</sup>"), "#10mu"], N.ln] },
+        { lop: "ham", p: [[...N.am, "∠", "ang", "A", "A"], [...N.dms, "FACT", ">fact", "B", "B"], ["hyp", "Hàm hypebol", ">m:hyp", "Abs", "#abs", "C", "C"], [...N.sin, ...SIN, "D", "D"], [...N.cos, ...COS, "E", "E"], [...N.tan, ...TAN, "F", "F"]] },
+        { lop: "ham", p: [["RCL", "Gọi số nhớ", ">rcl", "STO", ">sto"], ["ENG", "Lũy thừa của nghìn", ">eng", "←", ">engl", "<i>i</i>", "i"], [...N.mo, "%", "%"], [...N.dong, ";", ";", "X", "x"], ["S⇔D", "Đổi phân số và thập phân", ">sd", "a b/c", ">hon", "Y", "y"], ["M+", "Cộng vào số nhớ M", ">mcong", "M−", ">mtru", "M", "M"]] },
+        { lop: "so", p: [[...s1(7), "CONST", ">m:hangso"], [...s1(8), "CONV", ">m:doi"], [...s1(9), "CLR", ">m:xoa"], ["DEL", "Xóa kí tự", ">del", "INS", ">ins", , , , "xoa"], ["AC", "Xóa hết dòng", ">ac", "OFF", ">off", , , , "xoa"]] },
+        { lop: "so", p: [[...s1(4), "MATRIX", ">u:matran"], [...s1(5), "VECTOR", ">u:vt"], [...s1(6), "DIST", ">u:pp"], [...N.nhan, "nPr", "P", "GCD", "gcd("], [...N.chia, "nCr", "C", "LCM", "lcm("]] },
+        { lop: "so", p: [[...s1(1), "STAT", ">ketqua"], [...s1(2), "CMPLX", ">cplx"], [...s1(3), "BASE", ">u:he"], [...N.cong, "Pol", "pol(", "Int", "int("], [...N.tru, "Rec", "rec(", "Intg", "intg("]] },
+        { lop: "so", p: [[...s1(0), "Rnd", "rnd("], ["•", "Dấu phẩy thập phân", ",", "Ran#", "ran", "RanInt", "ranint("], [...N.m10, "π", "pi", "<i>e</i>", "e"], [...N.ans, "DRG", ">m:goc", "PreAns", "Truoc"], N.bang] },
       ],
     },
     580: {
-      ten: "HL-68", cao: 28.1, nen: 15.1,
+      ten: "HL-68",
       bo: [
-        { lop: "tron", x: [12.3, 27.3, 72.7, 87.7], y: 2.6, w: 12.8, h: 1.7, p: nho4("Chọn chế độ", "MENU") },
-        { lop: "ham", x: [12.3, 27.3, 72.7, 87.7], y: 5.85, w: 12.8, h: 1.42, p: [["OPTN", "Chức năng khác", ">m:optn"], ["CALC", "Tính theo giá trị của chữ", ">calc", "SOLVE", ">solve", "=", "="], [...N.tp, "<i>d</i>/<i>dx</i>", "#dh"], ["<i>x</i>", "Biến x", "x", "Σ", "#tong", "Π", "#tich"]] },
-        { lop: "ham", x: [12.3, 27.3, 42.4, 57.6, 72.7, 87.7], y: 8.7, w: 12.8, h: 1.42, p: [[...N.ps, hon_, "#hon", "÷R", "rem"], [...N.can, "<sup>3</sup>√", "#can3"], [...N.bp, "<i>x</i>³", "cu"], [...N.mu, ob("<sup>#</sup>√"), "#cana"], [...N.lg, ob("10<sup>#</sup>"), "#10mu"], N.ln] },
-        { lop: "ham", x: [12.3, 27.3, 42.4, 57.6, 72.7, 87.7], y: 11.35, w: 12.8, h: 1.42, p: [[...N.am, "log", "log(", "A", "A"], [...N.dms, "FACT", ">fact", "B", "B"], [...N.nd, "<i>x</i>!", "!", "C", "C"], [...N.sin, ...SIN, "D", "D"], [...N.cos, ...COS, "E", "E"], [...N.tan, ...TAN, "F", "F"]] },
-        { lop: "ham", x: [12.3, 27.3, 42.4, 57.6, 72.7, 87.7], y: 14, w: 12.8, h: 1.42, p: [["STO", "Lưu vào số nhớ", ">sto", "RECALL", ">m:bien"], ["ENG", "Lũy thừa của nghìn", ">eng", "∠ ←", ">engl", "<i>i</i>", "i"], [...N.mo, "Abs", "#abs", "<i>x</i>", "x"], [...N.dong, ";", ";", "<i>y</i>", "y"], ["S⇔D", "Đổi phân số và thập phân", ">sd", "a b/c", ">hon", "<i>z</i>", "z"], ["M+", "Cộng vào số nhớ M", ">mcong", "M−", ">mtru", "M", "M"]] },
-        { lop: "so", x: [13.5, 31.8, 50, 68.2, 86.5], y: 17.05, w: 15.6, h: 2.1, p: [[...s1(7), "CONST", ">m:hangso"], [...s1(8), "CONV", ">m:doi"], [...s1(9), "RESET", ">m:xoa"], ["DEL", "Xóa kí tự", ">del", "INS", ">ins", "UNDO", ">undo", , "xoa"], ["AC", "Xóa hết dòng", ">ac", "OFF", ">off", , , , "xoa"]] },
-        { lop: "so", x: [13.5, 31.8, 50, 68.2, 86.5], y: 20.05, w: 15.6, h: 2.1, p: [s1(4), s1(5), s1(6), [...N.nhan, "nPr", "P", "GCD", "gcd("], [...N.chia, "nCr", "C", "LCM", "lcm("]] },
-        { lop: "so", x: [13.5, 31.8, 50, 68.2, 86.5], y: 23.05, w: 15.6, h: 2.1, p: [s1(1), s1(2), s1(3), [...N.cong, "Pol", "pol(", "Int", "int("], [...N.tru, "Rec", "rec(", "Intg", "intg("]] },
-        { lop: "so", x: [13.5, 31.8, 50, 68.2, 86.5], y: 26.05, w: 15.6, h: 2.1, p: [[...s1(0), "Rnd", "rnd("], ["•", "Dấu phẩy thập phân", ",", "Ran#", "ran", "RanInt", "ranint("], [...N.m10, "π", "pi", "<i>e</i>", "e"], [...N.ans, "%", "%", "PreAns", "Truoc"], [...N.bang, "≈", ">bangtp"]] },
-        { lop: "mui", x: [50], y: 2.6, w: 9.6, h: 1.7, p: [LEN] }, { lop: "mui", x: [39.7, 50, 60.3], y: 5.85, w: 9.6, h: 1.7, p: [TRAI, XUONG, PHAI] },
+        { lop: "ham", p: dau4("Chọn chế độ", "MENU") },
+        { lop: "ham", p: [["OPTN", "Chức năng khác", ">m:optn"], ["CALC", "Tính theo giá trị của chữ", ">calc", "SOLVE", ">solve", "=", "="], TRAI, PHAI, [...N.tp, "<i>d</i>/<i>dx</i>", "#dh"], ["<i>x</i>", "Biến x", "x", "Σ", "#tong", "Π", "#tich"]] },
+        { lop: "ham", p: [[...N.ps, hon_, "#hon", "÷R", "rem"], [...N.can, "<sup>3</sup>√", "#can3"], [...N.bp, "<i>x</i>³", "cu"], [...N.mu, ob("<sup>#</sup>√"), "#cana"], [...N.lg, ob("10<sup>#</sup>"), "#10mu"], N.ln] },
+        { lop: "ham", p: [[...N.am, "log", "log(", "A", "A"], [...N.dms, "FACT", ">fact", "B", "B"], [...N.nd, "<i>x</i>!", "!", "C", "C"], [...N.sin, ...SIN, "D", "D"], [...N.cos, ...COS, "E", "E"], [...N.tan, ...TAN, "F", "F"]] },
+        { lop: "ham", p: [["STO", "Lưu vào số nhớ", ">sto", "RECALL", ">m:bien"], ["ENG", "Lũy thừa của nghìn", ">eng", "∠ ←", ">engl", "<i>i</i>", "i"], [...N.mo, "Abs", "#abs", "<i>x</i>", "x"], [...N.dong, ";", ";", "<i>y</i>", "y"], ["S⇔D", "Đổi phân số và thập phân", ">sd", "a b/c", ">hon", "<i>z</i>", "z"], ["M+", "Cộng vào số nhớ M", ">mcong", "M−", ">mtru", "M", "M"]] },
+        { lop: "so", p: [[...s1(7), "CONST", ">m:hangso"], [...s1(8), "CONV", ">m:doi"], [...s1(9), "RESET", ">m:xoa"], ["DEL", "Xóa kí tự", ">del", "INS", ">ins", "UNDO", ">undo", , "xoa"], ["AC", "Xóa hết dòng", ">ac", "OFF", ">off", , , , "xoa"]] },
+        { lop: "so", p: [s1(4), s1(5), s1(6), [...N.nhan, "nPr", "P", "GCD", "gcd("], [...N.chia, "nCr", "C", "LCM", "lcm("]] },
+        { lop: "so", p: [s1(1), s1(2), s1(3), [...N.cong, "Pol", "pol(", "Int", "int("], [...N.tru, "Rec", "rec(", "Intg", "intg("]] },
+        { lop: "so", p: [[...s1(0), "Rnd", "rnd("], ["•", "Dấu phẩy thập phân", ",", "Ran#", "ran", "RanInt", "ranint("], [...N.m10, "π", "pi", "<i>e</i>", "e"], [...N.ans, "%", "%", "PreAns", "Truoc"], [...N.bang, "≈", ">bangtp"]] },
       ],
     },
     880: {
-      ten: "HL-69", cao: 28, nen: 14.6,
+      ten: "HL-69",
       bo: [
-        { lop: "phu", x: [12.3, 27.5, 42.4, 57.3, 72.2, 87.4], y: 2.2, w: 12.6, h: 1.7, p: [ON_, [ve12("M1.5 6 6 2l4.500 4M3 5.500V10h6V5.500"), "Màn hình chọn ứng dụng", ">m:ung", , , , , "HOME"], [ve12("M1 3h10M1 6h10M1 9h10M4 1.800v2.400M8 4.800v2.400M5 7.800v2.400"), "Cài đặt", ">m:caidat", , , , , "SETTINGS"], [ve12("M4.500 1.500 2 4l2.500 2.500M2 4h5a3 3 0 0 1 0 6H3"), "Quay lại", ">lui", , , , , "BACK"], [ve12("M3 5.500l3-3 3 3M3 9.500l3-3 3 3"), "Trang trên", ">tranglen"], [ve12("M3 2.500l3 3 3-3M3 6.500l3 3 3-3"), "Trang dưới", ">trangxuong"]] },
-        { lop: "mui", x: [12.3, 27.5, 42.4, 57.3, 79.8], y: 4.45, w: 12.6, h: 1.8, p: [TRAI, LEN, XUONG, PHAI, ["OK", "Đồng ý", ">ok", , , , , , "ok"]] },
-        { lop: "ham", x: [13.2, 31.6, 50, 68.4, 86.8], y: 7.5, w: 15.8, h: 1.75, p: [SHIFT_, ["⇄<i>x</i>", "Biến nhớ", ">m:bien", , , , , "VARIABLE"], ["<i>f</i>(<i>x</i>)", "Hàm số f và g", ">m:ham", , , , , "FUNCTION"], [ve12("M6 3v7M6 3C4.500 2 3 1.800 1 2v7c2-.2 3.500 0 5 1 1.500-1 3-1.200 5-1V2c-2-.2-3.500 0-5 1"), "Danh mục hàm", ">m:danhmuc", , , , , "CATALOG"], ["•••", "Công cụ", ">m:congcu", , , , , "TOOLS"]] },
-        { lop: "ham", x: [12.3, 27.5, 42.4, 57.3, 72.2, 87.4], y: 10.3, w: 12.6, h: 1.6, p: [["<i>x</i>", "Biến x", "x"], [...N.ps, hon_, "#hon"], [...N.can, ob("<sup>#</sup>√"), "#cana"], [ob("#<sup>#</sup>"), "Lũy thừa", "#mu", ob("#⁻¹"), "inv"], [ob("#²"), "Bình phương", "sq", "log", "log("], [...N.lg, "ln", "ln("]] },
-        { lop: "ham", x: [12.3, 27.5, 42.4, 57.3, 72.2, 87.4], y: 12.95, w: 12.6, h: 1.6, p: [[...N.ans, "PreAns", "Truoc"], [...N.sin, ...SIN], [...N.cos, ...COS], [...N.tan, ...TAN], [...N.mo, "=", "="], [...N.dong, ";", ";"]] },
-        { lop: "so", x: [13.2, 31.6, 50, 68.4, 86.8], y: 16.6, w: 15.8, h: 2.15, p: [[...s1(7), "π", "pi"], [...s1(8), "<i>e</i>", "e"], [...s1(9), "<i>i</i>", "i"], ["<svg viewBox='0 0 16 12' aria-hidden='true'><path d='M5 1.500h9.500v9H5L1 6zM7.500 4l4 4M11.500 4l-4 4'/></svg>", "Xóa kí tự", ">del", "INS", ">ins", , , , "xoa"], ["AC", "Xóa hết dòng", ">ac", "OFF", ">off", , , , "xoa"]] },
-        { lop: "so", x: [13.2, 31.6, 50, 68.4, 86.8], y: 19.65, w: 15.8, h: 2.15, p: [[...s1(4), "A", "A"], [...s1(5), "B", "B"], [...s1(6), "C", "C"], N.nhan, N.chia] },
-        { lop: "so", x: [13.2, 31.6, 50, 68.4, 86.8], y: 22.7, w: 15.8, h: 2.15, p: [[...s1(1), "D", "D"], [...s1(2), "E", "E"], [...s1(3), "F", "F"], [...N.cong, "°′″", "do"], [...N.tru, "(−)", "neg"]] },
-        { lop: "so", x: [13.2, 31.6, 50, 68.4, 86.8], y: 25.75, w: 15.8, h: 2.15, p: [[...s1(0), "<i>x</i>", "x"], ["•", "Dấu phẩy thập phân", ",", "<i>y</i>", "y"], [...N.m10, "<i>z</i>", "z"], ["FORMAT", "Đổi cách viết kết quả", ">m:format", , , , , , "nho"], ["EXE", "Tính", ">bang", "≈", ">bangtp"]] },
+        { lop: "phu", p: [ON_, [ve12("M1.5 6 6 2l4.500 4M3 5.500V10h6V5.500"), "Màn hình chọn ứng dụng", ">m:ung", , , , , "HOME"], [ve12("M1 3h10M1 6h10M1 9h10M4 1.800v2.400M8 4.800v2.400M5 7.800v2.400"), "Cài đặt", ">m:caidat", , , , , "SETTINGS"], [ve12("M4.500 1.500 2 4l2.500 2.500M2 4h5a3 3 0 0 1 0 6H3"), "Quay lại", ">lui", , , , , "BACK"], [ve12("M3 5.500l3-3 3 3M3 9.500l3-3 3 3"), "Trang trên", ">tranglen"], [ve12("M3 2.500l3 3 3-3M3 6.500l3 3 3-3"), "Trang dưới", ">trangxuong"]] },
+        { lop: "ham", o: 6, p: [TRAI, LEN, XUONG, PHAI, ["OK", "Đồng ý", ">ok", , , , , , "ok"]] },
+        { lop: "ham", p: [SHIFT_, ["⇄<i>x</i>", "Biến nhớ", ">m:bien", , , , , "VARIABLE"], ["<i>f</i>(<i>x</i>)", "Hàm số f và g", ">m:ham", , , , , "FUNCTION"], [ve12("M6 3v7M6 3C4.500 2 3 1.800 1 2v7c2-.2 3.500 0 5 1 1.500-1 3-1.200 5-1V2c-2-.2-3.500 0-5 1"), "Danh mục hàm", ">m:danhmuc", , , , , "CATALOG"], ["•••", "Công cụ", ">m:congcu", , , , , "TOOLS"]] },
+        { lop: "ham", p: [["<i>x</i>", "Biến x", "x"], [...N.ps, hon_, "#hon"], [...N.can, ob("<sup>#</sup>√"), "#cana"], [ob("#<sup>#</sup>"), "Lũy thừa", "#mu", ob("#⁻¹"), "inv"], [ob("#²"), "Bình phương", "sq", "log", "log("], [...N.lg, "ln", "ln("]] },
+        { lop: "ham", p: [[...N.ans, "PreAns", "Truoc"], [...N.sin, ...SIN], [...N.cos, ...COS], [...N.tan, ...TAN], [...N.mo, "=", "="], [...N.dong, ";", ";"]] },
+        { lop: "so", p: [[...s1(7), "π", "pi"], [...s1(8), "<i>e</i>", "e"], [...s1(9), "<i>i</i>", "i"], ["<svg viewBox='0 0 16 12' aria-hidden='true'><path d='M5 1.500h9.500v9H5L1 6zM7.500 4l4 4M11.500 4l-4 4'/></svg>", "Xóa kí tự", ">del", "INS", ">ins", , , , "xoa"], ["AC", "Xóa hết dòng", ">ac", "OFF", ">off", , , , "xoa"]] },
+        { lop: "so", p: [[...s1(4), "A", "A"], [...s1(5), "B", "B"], [...s1(6), "C", "C"], N.nhan, N.chia] },
+        { lop: "so", p: [[...s1(1), "D", "D"], [...s1(2), "E", "E"], [...s1(3), "F", "F"], [...N.cong, "°′″", "do"], [...N.tru, "(−)", "neg"]] },
+        { lop: "so", p: [[...s1(0), "<i>x</i>", "x"], ["•", "Dấu phẩy thập phân", ",", "<i>y</i>", "y"], [...N.m10, "<i>z</i>", "z"], ["FORMAT", "Đổi cách viết kết quả", ">m:format", , , , , , "nho"], ["EXE", "Tính", ">bang", "≈", ">bangtp"]] },
       ],
     },
   };
@@ -12429,20 +12419,22 @@ const MayTinh = (() => {
   }
 
   /* ---------- Vẽ ---------- */
-  const nutHTML = (p, id, cho_ = "", lop = "") => {
+  const MUI = [">len", ">xuong", ">trai", ">phai", ">ok"];
+  const nutHTML = (p, id, rong, lop) => {
     PHIM.set(id, p);
     const [nhan_, ten, viec_, s, , a, , t, rieng] = p;
-    return `<button type="button" class="mt-p ${lop}${rieng ? ` mt-${rieng}` : ""}${viec_ === ">bang" ? " mt-nhan" : viec_ === ">shift" ? " mt-nvang" : viec_ === ">alpha" ? " mt-ndo" : ""}" style="${cho_}" data-p="${id}" aria-label="${ten}">${s || a || t ? `<span class="mt-tren" aria-hidden="true">${t ? `<span class="mt-trang">${t}</span>` : ""}${s ? `<span class="mt-vang">${s}</span>` : ""}${a ? `<span class="mt-do">${a}</span>` : ""}</span>` : ""}<span class="mt-nut${/^[+−×÷=•]$/.test(nhan_) ? " mt-dau-pt" : ""}" aria-hidden="true"><span>${nhan_}</span></span></button>`;
+    return `<button type="button" class="mt-p ${lop}${MUI.includes(viec_) ? " mt-mui" : ""}${rieng ? ` mt-${rieng}` : ""}${viec_ === ">bang" ? " mt-nhan" : viec_ === ">shift" ? " mt-shift" : viec_ === ">alpha" ? " mt-alpha" : ""}" style="grid-column:span ${rong}" data-p="${id}" aria-label="${ten}">${s || a || t ? `<span class="mt-tren" aria-hidden="true">${t ? `<span class="mt-trang">${t}</span>` : ""}${s ? `<span class="mt-xanh">${s}</span>` : ""}${a ? `<span class="mt-tim">${a}</span>` : ""}</span>` : ""}<span class="mt-nut${/^[+−×÷=•]$/.test(nhan_) ? " mt-dau-pt" : ""}" aria-hidden="true"><span>${nhan_}</span></span></button>`;
   };
   function dungPhim() {
     PHIM.clear();
     const k = MAY[st.kieu];
     may.dataset.kieu = st.kieu;
     may.querySelectorAll('[data-mt="k"]').forEach((x) => x.setAttribute("aria-pressed", +x.dataset.k === +st.kieu));
-    may.querySelectorAll(".mt-ten").forEach((x) => { x.textContent = k.ten; });
-    const nut = k.bo.map((h, i) => h.p.map((p, j) => nutHTML(p, `${i}-${j}`, `left:${h.x[j]}%;top:${h.y}em;width:${h.w}%;height:${h.h}em`, `mt-k${h.lop}`)).join("")).join("");
-    phim.style.height = `${k.cao}em`;
-    phim.innerHTML = `<span class="mt-nen" style="top:${k.nen}em" aria-hidden="true"></span>${nut}`;
+/* lưới 30 cột chia đều được cho hàng 5 phím lẫn hàng 6 phím; hàng chưa đủ thì phím cuối (OK) lấy phần còn lại */
+    phim.innerHTML = k.bo.map((h, i) => h.p.map((p, n) => {
+      const o = 30 / (h.o || h.p.length);
+      return nutHTML(p, `${i}-${n}`, n === h.p.length - 1 ? 30 - o * n : o, `mt-k${h.lop}`);
+    }).join("")).join("");
   }
   /* Trên màn hình máy 570 chữ biến viết hoa; máy 580 và 880 dùng chữ nghiêng toán học có sẵn trong phông chấm điểm. */
   function chuMan(h) {
@@ -12581,7 +12573,7 @@ const MayTinh = (() => {
       if (!v || xemLS) return;
       e.preventDefault(); bam(v);
     });
-    may.querySelectorAll(".mt-dau-may, .mt-hieu").forEach((dau) => {   // kéo máy bằng thanh trên hoặc phần vỏ có tên máy
+    may.querySelectorAll(".mt-dau-may").forEach((dau) => {   // kéo máy bằng thanh trên
     dau.addEventListener("pointerdown", (e) => {
       if (hep.matches || e.button || e.target.closest("button")) return;
       const r = may.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
@@ -12866,7 +12858,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $(".chon
 const TEN_MAY = { 570: 67, 580: 68, 880: 69 };
 function datMay() {
   const mo = +MayTinh.dangMo();
-  $("#o-may").innerHTML = [570, 580, 880].map((k) => `<button data-lam="may" data-v="${k}" aria-pressed="${mo === k}" aria-label="${mo === k ? "Tắt" : "Bật"} máy tính ${TEN_MAY[k]}"><svg class="hinh-may" viewBox="0 0 30 44" aria-hidden="true"><rect class="than" x="1" y="1" width="28" height="42" rx="${k === 880 ? 5 : 3}"/><rect class="man" x="4.500" y="4.500" width="21" height="10" rx="1"/>${[19, 25, 31, 37].map((y) => [6, 12, 18, 24].map((x) => k === 880 ? `<circle cx="${x}" cy="${y + .5}" r="1.900"/>` : `<rect x="${x - 2}" y="${y - 1}" width="4" height="${k === 570 ? 2.6 : 3.4}" rx=".8"/>`).join("")).join("")}</svg><b>${TEN_MAY[k]}</b><small>${mo === k ? "Đang bật" : "Bật"}</small></button>`).join("");
+  $("#o-may").innerHTML = [570, 580, 880].map((k) => `<button data-lam="may" data-v="${k}" aria-pressed="${mo === k}" aria-label="${mo === k ? "Tắt" : "Bật"} máy tính ${TEN_MAY[k]}"><svg class="hinh-may" viewBox="0 0 30 44" aria-hidden="true"><path class="man" d="M1 4a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v9H1z"/><path class="ke" d="M1 13h28M1 18h28M1 23h28M1 28h28M1 33h28${k === 880 ? "M10.300 13v15M19.700 13v15" : "M8 13v15M15 13v15M22 13v15"}M10.300 28v15M19.700 28v15"/><path class="nhan" d="M19.700 ${k === 570 ? 38 : 33}H29V40a3 3 0 0 1-3 3h-6.300z"/><rect class="than" x="1" y="1" width="28" height="42" rx="3"/></svg><b>${TEN_MAY[k]}</b><small>${mo === k ? "Đang bật" : "Bật"}</small></button>`).join("");
 }
 /** Đường đi từ Menu tới chỗ đang đứng, bấm vào chặng nào thì quay về chặng đó. Màn hẹp chỉ hiện một lối về chỗ liền trước. */
 function veDuongDan(lop, mon, cuoi, trongBai) {
